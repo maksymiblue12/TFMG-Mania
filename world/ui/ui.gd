@@ -12,9 +12,6 @@ var current_screen:Control
 func _ready() -> void:
 	GameState.ui=self
 
-func _input(event: InputEvent) -> void:
-	pass
-
 func toggle_tile_picker_screen(open:bool,check:bool=false):
 	if (open):
 		if (check and tile_picker_open): return

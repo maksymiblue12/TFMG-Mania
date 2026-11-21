@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b41vgagmo581l"]
+
+[ext_resource type="AudioStream" uid="uid://iv44e4fpn5vr" path="res://assets/music/BackgroundMusicV1.mp3" id="1_w8msg"]
+
+[node name="BgMusic" type="AudioStreamPlayer" unique_id=2010729061]
+stream = ExtResource("1_w8msg")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true

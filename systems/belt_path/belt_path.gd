@@ -34,7 +34,7 @@ func add_belt(belt:BasicBelt):
 	belt.calculate_animation_speed(speed)
 	for i in belt.get_points_for_path():
 		curve.add_point(i)
-	belt.end_curve_index=curve.point_count
+	belt.end_curve_index=curve.point_count-1
 	length=curve.get_baked_length()
 
 func add_belt_before(belt:BasicBelt):
@@ -46,7 +46,7 @@ func add_belt_before(belt:BasicBelt):
 	var old_l=length
 	var p=belt.get_points_for_path()
 	p.reverse()
-	var j=0
+	var j=-1
 	for i in p:
 		j+=1
 		curve.add_point(i,Vector2.ZERO,Vector2.ZERO,0)
@@ -69,37 +69,83 @@ func merge(other:BeltPath):
 	items=other.items+items
 	GameState.belt_manager.remove_path(other)
 
+func remove_from_front(belt:BasicBelt):
+	segments.pop_back()
+	var mx_offset=curve.get_closest_offset(curve.get_point_position(belt.start_curve_index))
+	var n=0
+	for i in items:
+		if (i.offset>=mx_offset):
+			i.queue_free()
+			n+=1
+	if (n==items.size()):
+		items=[]
+	else:
+		items=items.slice(n)
+	for i in range(belt.end_curve_index-belt.start_curve_index+1):
+		curve.remove_point(belt.end_curve_index-i)
+	length=curve.get_baked_length()
+
+func remove_from_back(belt:BasicBelt):
+	segments.pop_front()
+	var mn_offset=curve.get_closest_offset(curve.get_point_position(belt.end_curve_index))
+	var n=0
+	for i in items:
+		if (i.offset<=mn_offset):
+			i.queue_free()
+			n+=1
+		else:
+			i.offset-=mn_offset
+	if (n==items.size()):
+		items=[]
+	else:
+		items=items.slice(0,items.size()-n)
+	for i in range(belt.end_curve_index):
+		curve.remove_point(0)
+	for s in segments:
+		s.start_curve_index-=belt.end_curve_index+1
+		s.end_curve_index-=belt.end_curve_index+1
+	length=curve.get_baked_length()
+
 func split(belt:BasicBelt):
 	var i=segments.find(belt)
+	if (i==0):
+		if (segments.size()==1):
+			GameState.belt_manager.remove_path(self)
+			return
+		remove_from_back(belt)
+		return
+	elif (i==segments.size()-1):
+		remove_from_front(belt)
+		return
+
 	var front=segments.slice(i+1)
 	var back=segments.slice(0,i)
 
-	var front_items:Array[BeltItem]=[]
-	var back_items:Array[BeltItem]=[]
+	var front_path=GameState.belt_manager.new_belt_path(front[0])
+	var back_path=GameState.belt_manager.new_belt_path(back[0])
+
 	var s=curve.get_closest_offset(curve.get_point_position(belt.start_curve_index))
 	var e=curve.get_closest_offset(curve.get_point_position(belt.end_curve_index))
 	for it in items:
 		if (it.offset<s):
-			back_items.append(it)
+			it.reparent(back_path)
+			back_path.items.append(it)
 		elif (it.offset>e):
 			it.offset-=e
-			front_items.append(it)
+			it.reparent(front_path)
+			front_path.items.append(it)
 
-	var front_path=GameState.belt_manager.new_belt_path(front[0])
-	var back_path=GameState.belt_manager.new_belt_path(back[0])
 	for j in range(1,front.size()):
 		front_path.add_belt(front[j])
 	for j in range(1,back.size()):
 		back_path.add_belt(back[j])
-	front_path.items=front_items
-	back_path.items=back_items
 	GameState.belt_manager.remove_path(self)
 
 func add_item(item_type:GameConstants.ITEM_TYPE):
 	var item:BeltItem=BELT_ITEM.instantiate()
 	add_child(item)
-	items.append(item)
 	item.create(item_type)
+	items.append(item)
 
 func can_add_item():
 	return get_distance_to_last()>=item_spacing or items.is_empty()
@@ -124,25 +170,20 @@ func _process(delta: float) -> void:
 	if (items.is_empty()): return
 
 	var move=speed*delta
-	var moved=0
 	for i in range(items.size()):
 		var item=items[i]
-		var a=item.offset
+		var max_offset
 
 		if (i==0):
-			a=length-item.offset
+			max_offset=length
 		else:
-			a=items[i-1].offset-item_spacing-item.offset
+			max_offset=items[i-1].offset-item_spacing
 
-		var move_amount=min(move,a)
-		moved+=move_amount
-		move-=move_amount
-
-		item.offset+=moved
+		item.offset=minf(item.offset+move,max_offset)
 
 	for item in items:
 		item.position=curve.sample_baked(item.offset)
 
-	wants_to_push=length-items[0].offset==0
+	wants_to_push=floor(length-items[0].offset)<=1
 	if (wants_to_push):
 		segments[-1].try_set_ejector_item(items[0].item_type)

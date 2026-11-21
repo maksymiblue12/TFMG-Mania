@@ -11,7 +11,6 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
-	blocked_acceptor_directions[get_direction()]=true
 
 func calculate_animation_speed(item_speed:float):
 	var anim_speed:float=item_speed/sprite.texture.get_size().y

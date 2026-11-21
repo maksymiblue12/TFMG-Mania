@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://vxtutjs55nhh" path="res://world/grid.gd" id="2_fj7yv"]
 [ext_resource type="Script" uid="uid://dke8bwkc61cv" path="res://systems/belt_path/belt_manager.gd" id="3_4717r"]
 [ext_resource type="Script" uid="uid://cv2i7u0x5m256" path="res://world/camera.gd" id="3_h5o24"]
+[ext_resource type="PackedScene" uid="uid://b41vgagmo581l" path="res://systems/SFX/bg_music.tscn" id="6_fn3g3"]
 
 [node name="world" type="Node2D" unique_id=1034354916]
 script = ExtResource("1_mmdvd")
@@ -22,3 +23,6 @@ metadata/_custom_type_script = "uid://dke8bwkc61cv"
 position_smoothing_enabled = true
 position_smoothing_speed = 15.0
 script = ExtResource("3_h5o24")
+
+[node name="BgMusic" parent="." unique_id=2010729061 instance=ExtResource("6_fn3g3")]
+autoplay = false

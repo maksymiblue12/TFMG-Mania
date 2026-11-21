@@ -11,4 +11,6 @@ func get_points_for_path():
 
 func _ready() -> void:
 	super._ready()
+	block_all_acceptor_directions()
+	blocked_acceptor_directions[GameConstants.OPPOSITE_DIRECTION[dir]]=false
 	GameState.belt_manager.on_belt_added(self)
