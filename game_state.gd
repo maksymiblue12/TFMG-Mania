@@ -1,16 +1,16 @@
 extends Node
 
 signal rotated_tile_to_place
+signal money_changed(new_value:int)
 
 var belt_manager:BeltManager
 var ui:UI
 var recipe_manager:RecipeManager=RecipeManager.new()
-
 var tile_to_place:Building
-
 var tool:GameConstants.TOOL_TYPE
 
 var showing_screen:bool=false
+var money:int=0
 
 
 

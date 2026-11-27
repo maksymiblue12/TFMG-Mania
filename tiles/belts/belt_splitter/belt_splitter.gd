@@ -52,9 +52,9 @@ func update_directions():
 func filter_avaiable_dirs(item:GameConstants.ITEM_TYPE):
 	var correct=["any",GameConstants.STRING_TO_ITEM_TYPE.find_key(item)]
 	var res=avaiable_dirs.duplicate()
-	res[GameConstants.PREVIOUS_DIRECTION[dir]]=filter_dirs[GameConstants.PREVIOUS_DIRECTION[dir]] in correct
-	res[dir]=filter_dirs[dir] in correct
-	res[GameConstants.NEXT_DIRECTION[dir]]=filter_dirs[GameConstants.NEXT_DIRECTION[dir]] in correct
+	res[GameConstants.PREVIOUS_DIRECTION[dir]]=filter_dirs[0] in correct
+	res[dir]=filter_dirs[1] in correct
+	res[GameConstants.NEXT_DIRECTION[dir]]=filter_dirs[2] in correct
 	return res
 
 func next_direction():

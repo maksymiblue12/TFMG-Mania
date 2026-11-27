@@ -2,8 +2,8 @@ class_name UI
 extends CanvasLayer
 
 @onready var anim_player:AnimationPlayer=$MarginContainer/HBoxContainer/AnimationPlayer
-
 @onready var tile_preview:TilePreview=$MarginContainer/VBoxContainer/HBoxContainer/TilePreview
+@onready var money_label:Label=$MarginContainer/TopBar/Label
 
 var tile_picker_open:bool=false
 
@@ -11,6 +11,10 @@ var current_screen:Control
 
 func _ready() -> void:
 	GameState.ui=self
+	GameState.money_changed.connect(self.on_money_changed)
+
+func on_money_changed(new_value:int):
+	money_label.text=str(new_value)+"$"
 
 func toggle_tile_picker_screen(open:bool,check:bool=false):
 	if (open):

@@ -307,5 +307,17 @@ layout_mode = 2
 tool_name = "Destroy"
 tool_type = 2
 
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer" unique_id=1654362262]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MarginContainer/TopBar" unique_id=249438899]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.68333334, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = ":3"
+
 [editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer/TilePickerOption2"]
 [editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer/TilePickerOption7"]
