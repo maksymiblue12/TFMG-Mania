@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bgkfhh7isew01"]
+
+[ext_resource type="Texture2D" uid="uid://cnchd6q2lfi8h" path="res://assets/textures/buildings/sewage_port.png" id="1_bdasn"]
+[ext_resource type="Script" uid="uid://ccy4tafb5t4bb" path="res://tiles/sewage_port/sewage_port.gd" id="1_t3qn4"]
+
+[node name="SewagePort" type="Node2D" unique_id=1532840962]
+script = ExtResource("1_t3qn4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1130607656]
+texture = ExtResource("1_bdasn")

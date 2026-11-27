@@ -30,6 +30,9 @@ func update_sprite_direction():
 func on_interact():
 	pass
 
+func can_place_at(_sq:Square):
+	return true
+
 func has_component(c:String):
 	return components.has(c)
 

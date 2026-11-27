@@ -27,7 +27,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
-	special_tile_lookup["output"].dir=GameConstants.DIRECTION.RIGHT
+
+func get_direction():
+	return GameConstants.NEXT_DIRECTION[dir]
 
 func get_recipe_names()->Array:
 	var out=GameState.recipe_manager.get_recipes("furnace").map(func (a):return a["name"])

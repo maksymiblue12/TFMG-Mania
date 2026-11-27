@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://351nhbs51s31"
-path="res://.godot/imported/belt_frog.png-0551a320562c4143ec38d404cf7a957f.ctex"
+uid="uid://cnchd6q2lfi8h"
+path="res://.godot/imported/sewage_port.png-e81387395e3e5c9597aee99caa70d902.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/buildings/belt_frog.png"
-dest_files=["res://.godot/imported/belt_frog.png-0551a320562c4143ec38d404cf7a957f.ctex"]
+source_file="res://assets/textures/buildings/sewage_port.png"
+dest_files=["res://.godot/imported/sewage_port.png-e81387395e3e5c9597aee99caa70d902.ctex"]
 
 [params]
 

@@ -53,7 +53,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("mouse_left")):
 		if (!has_mouse): return
 		if (!has_tile and GameState.tool==GameConstants.TOOL_TYPE.place):
-			set_tile(GameState.get_placable_tile())
+			var t=GameState.get_placable_tile()
+			if (!t.can_place_at(self)): return
+			set_tile(t)
 		elif (has_tile and GameState.tool==GameConstants.TOOL_TYPE.interact):
 			tile.on_interact()
 		elif (has_tile and GameState.tool==GameConstants.TOOL_TYPE.destroy):
@@ -81,18 +83,19 @@ func stop_highlight():
 	stylebox.bg_color=Color(0.0, 0.0, 0.0, 0.0)
 
 func _on_mouse_entered() -> void:
-	if (has_mouse):return
+	if (has_mouse): return
 	has_mouse=true
 	if (GameState.tool==GameConstants.TOOL_TYPE.interact or GameState.tool==GameConstants.TOOL_TYPE.destroy):
 		if (has_tile):
 			mouse_enter.emit(true,true)
 			highlight(true)
 	else:
+		if (!GameState.get_placable_tile().can_place_at(self)): return
 		mouse_enter.emit(true,false)
 		highlight(false)
 
 func _on_mouse_exited() -> void:
-	if (!has_mouse):return
+	if (!has_mouse): return
 	has_mouse=false
 	mouse_enter.emit(false,false)
 	stop_highlight()
