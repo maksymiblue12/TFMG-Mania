@@ -64,5 +64,15 @@ var ITEM_TYPE_TO_TEXTURE={
 	ITEM_TYPE.raw_gold:preload("res://assets/textures/items/raw_gold.png"),
 	ITEM_TYPE.coal:preload("res://assets/textures/items/coal.png"),
 }
+var ITEM_TYPE_TO_VALUE={
+	ITEM_TYPE.NONE:1000000,
+	ITEM_TYPE.iron:10,
+	ITEM_TYPE.raw_iron:3,
+	ITEM_TYPE.copper:5,
+	ITEM_TYPE.raw_copper:3,
+	ITEM_TYPE.gold:20,
+	ITEM_TYPE.raw_gold:3,
+	ITEM_TYPE.coal:6,
+}
 
 enum TOOL_TYPE {interact,place,destroy}

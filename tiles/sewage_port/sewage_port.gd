@@ -8,4 +8,5 @@ func _init() -> void:
 	rotatable=false
 
 func on_item_accepted():
-	pop_accepted_item()
+	var t=pop_accepted_item()
+	GameState.update_money(GameConstants.ITEM_TYPE_TO_VALUE[t])

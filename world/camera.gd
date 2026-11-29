@@ -2,7 +2,7 @@ extends Camera2D
 
 @export var zoom_in_amount:float=0.5
 @export var zoom_out_amount:float=1.1
-@export var max_zoom_out_level:int=16
+@export var max_zoom_out_level:int=16*3
 @export var max_zoom_in_level:int=5
 @export var staring_zoom_out_level:int=6
 @export var staring_position:Vector2=Vector2(576.0,324.0)

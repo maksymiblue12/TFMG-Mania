@@ -6,6 +6,22 @@
 [ext_resource type="Script" uid="uid://dke8bwkc61cv" path="res://systems/belt_path/belt_manager.gd" id="3_4717r"]
 [ext_resource type="Script" uid="uid://cv2i7u0x5m256" path="res://world/camera.gd" id="3_h5o24"]
 [ext_resource type="PackedScene" uid="uid://b41vgagmo581l" path="res://systems/SFX/bg_music.tscn" id="6_fn3g3"]
+[ext_resource type="Texture2D" uid="uid://41skgk8k82g1" path="res://assets/textures/background/atlas.png" id="7_ai45w"]
+[ext_resource type="Script" uid="uid://bqxkgbrn8jl1b" path="res://world/background.gd" id="10_fyhu2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4papg"]
+texture = ExtResource("7_ai45w")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_gx0c2"]
+tile_shape = 2
+tile_layout = 1
+tile_offset_axis = 1
+tile_size = Vector2i(1000, 1000)
+sources/5 = SubResource("TileSetAtlasSource_4papg")
 
 [node name="world" type="Node2D" unique_id=1034354916]
 script = ExtResource("1_mmdvd")
@@ -26,3 +42,12 @@ script = ExtResource("3_h5o24")
 
 [node name="BgMusic" parent="." unique_id=2010729061 instance=ExtResource("6_fn3g3")]
 autoplay = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1852607197]
+z_index = -2
+tile_set = SubResource("TileSet_gx0c2")
+rendering_quadrant_size = 1000
+collision_enabled = false
+physics_quadrant_size = 1000
+navigation_enabled = false
+script = ExtResource("10_fyhu2")

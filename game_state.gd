@@ -18,6 +18,10 @@ func init_state() -> void:
 	set_placable_tile(load("res://tiles/belts/belt/belt.tscn"))
 	set_tool(GameConstants.TOOL_TYPE.place)
 
+func update_money(amount:int):
+	money+=amount
+	money_changed.emit(money)
+
 func get_placable_tile():
 	return tile_to_place.get_copy()
 
