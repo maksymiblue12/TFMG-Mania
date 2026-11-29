@@ -7,9 +7,16 @@ extends VBoxContainer
 
 @onready var sprite:TextureRect=$TextureRect
 @onready var anim_player:AnimationPlayer=$AnimationPlayer
+@onready var label:Label=$Label
+
+var cost:int
 
 func _ready() -> void:
 	sprite.texture=texture
+	# TODO: fix. maybe a GameConstant
+	cost=scene.instantiate().cost
+	label.text=str(cost)+"$"
+	GameState.money_changed.connect(self.on_money_changed)
 
 func _input(event: InputEvent) -> void:
 	if (!is_visible_in_tree() or GameState.showing_screen): return
@@ -20,6 +27,12 @@ func _input(event: InputEvent) -> void:
 				GameState.tile_to_place.call(function_to_call_name)
 			GameState.ui.tile_preview.update_sprite(texture,[sprite.flip_h,sprite.flip_v],sprite.material)
 			anim_player.play("click_tile_picker_option")
+
+func on_money_changed(new_value:int):
+	if (new_value>=cost):
+		label.add_theme_color_override("font_color",Color.FOREST_GREEN)
+	else:
+		label.add_theme_color_override("font_color",Color.DARK_RED)
 
 func _on_mouse_entered() -> void:
 	anim_player.play("hover_over_tile_picker_option")

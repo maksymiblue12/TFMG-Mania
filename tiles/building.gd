@@ -10,6 +10,8 @@ var square:Square
 var dir:GameConstants.DIRECTION=GameConstants.DIRECTION.UP
 var rotatable:bool=true
 
+var cost:int=10
+
 func _init() -> void:
 	pass
 

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqpnj030v2fwv" path="res://world/ui/ui.gd" id="1_2jtvl"]
 [ext_resource type="Texture2D" uid="uid://dbl60y6886tlc" path="res://assets/textures/buildings/belt.png" id="1_fmcf5"]
 [ext_resource type="PackedScene" uid="uid://pg1it2cub0j8" path="res://world/ui/tile_picker_option.tscn" id="2_2jtvl"]
+[ext_resource type="Script" uid="uid://w6noslxqssk3" path="res://world/ui/tile_picker_tab_container.gd" id="2_24ijs"]
 [ext_resource type="PackedScene" uid="uid://48hv7ohq0f80" path="res://tiles/belts/belt/belt.tscn" id="4_1edyf"]
 [ext_resource type="PackedScene" uid="uid://ci6n1uwx57hqi" path="res://tiles/belts/belt_corner/belt_corner.tscn" id="6_mhr6j"]
 [ext_resource type="Shader" uid="uid://bpqxn7w608tnx" path="res://assets/shaders/belt_corner_animation.gdshader" id="6_o2uhh"]
@@ -32,9 +33,6 @@ corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7y18a"]
-content_margin_top = 10.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g30op"]
 shader = ExtResource("6_o2uhh")
@@ -167,91 +165,104 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="TabContainer" type="TabContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer" unique_id=271126485]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer" unique_id=2138844379]
 layout_mode = 2
-theme_override_constants/side_margin = 0
-theme_override_font_sizes/font_size = 14
-theme_override_styles/panel = SubResource("StyleBoxEmpty_7y18a")
-current_tab = 0
+theme_override_constants/margin_top = 50
+script = ExtResource("2_24ijs")
 
-[node name="Belts" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer" unique_id=129896138]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=1306751574]
 layout_mode = 2
-metadata/_tab_index = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+offset_transform_visual_only = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts" unique_id=442330395]
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer" unique_id=1014356778]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "<-"
+
+[node name="Button2" type="Button" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer" unique_id=1603514009]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "->"
+
+[node name="Belts" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=129896138]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts" unique_id=442330395]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer" unique_id=1716659385 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1716659385 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("1_fmcf5")
 scene = ExtResource("4_1edyf")
 
-[node name="TilePickerOption2" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer" unique_id=550196283 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption2" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=550196283 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("1_fmcf5")
 scene = ExtResource("6_mhr6j")
 
-[node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer/TilePickerOption2" index="0" unique_id=2064562833]
+[node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption2" index="0" unique_id=2064562833]
 material = SubResource("ShaderMaterial_g30op")
 
-[node name="TilePickerOption7" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer" unique_id=2121589846 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption7" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=2121589846 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("1_fmcf5")
 scene = ExtResource("6_mhr6j")
 function_to_call_name = "flip"
 
-[node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer/TilePickerOption7" index="0" unique_id=2064562833]
+[node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption7" index="0" unique_id=2064562833]
 material = SubResource("ShaderMaterial_cdabw")
 flip_h = true
 
-[node name="TilePickerOption3" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer" unique_id=1823678049 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption3" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1823678049 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("7_b41bv")
 scene = ExtResource("8_faapr")
 
-[node name="TilePickerOption5" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer" unique_id=46080700 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption5" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=46080700 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("11_te1d7")
 scene = ExtResource("12_abnl4")
 
-[node name="Buildings" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer" unique_id=703752539]
+[node name="Buildings" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=703752539]
 visible = false
 layout_mode = 2
-metadata/_tab_index = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Buildings" unique_id=1233310502]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings" unique_id=1233310502]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TilePickerOption4" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Buildings/VBoxContainer" unique_id=1522163489 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption4" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1522163489 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("9_s1k7j")
 scene = ExtResource("10_qlfln")
 
-[node name="TilePickerOption6" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Buildings/VBoxContainer" unique_id=1449680721 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption6" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1449680721 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("13_3pprp")
 scene = ExtResource("14_cdabw")
 
-[node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Buildings/VBoxContainer" unique_id=1132979155 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1132979155 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("15_e5lte")
 scene = ExtResource("16_24ijs")
 
-[node name="Machines" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer" unique_id=1873459311]
+[node name="Machines" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=1873459311]
 visible = false
 layout_mode = 2
-metadata/_tab_index = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Machines" unique_id=1516472648]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Machines" unique_id=1516472648]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Machines/VBoxContainer" unique_id=663436585 instance=ExtResource("2_2jtvl")]
+[node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Machines/VBoxContainer" unique_id=663436585 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("15_khixw")
 scene = ExtResource("16_sjk6q")
@@ -319,5 +330,8 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 20
 text = ":3"
 
-[editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer/TilePickerOption2"]
-[editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/TabContainer/Belts/VBoxContainer/TilePickerOption7"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_left_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button2" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_right_pressed"]
+
+[editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption2"]
+[editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption7"]
