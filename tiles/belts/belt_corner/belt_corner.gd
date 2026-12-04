@@ -21,9 +21,9 @@ func get_starting_direction():
 func get_points_for_path():
 	var ps=[]
 	var segments=10
-	var rx=$Sprite2D.get_rect().size.x
-	var ry=$Sprite2D.get_rect().size.y
-	var r=$Sprite2D.get_rect().size.x/2
+	var rx=$CanvasGroup/Sprite2D.get_rect().size.x
+	var ry=$CanvasGroup/Sprite2D.get_rect().size.y
+	var r=$CanvasGroup/Sprite2D.get_rect().size.x/2
 	var start:Vector2
 	var offset:float
 	if (dir==GameConstants.DIRECTION.RIGHT):
