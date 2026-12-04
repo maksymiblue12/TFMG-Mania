@@ -4,6 +4,7 @@ signal rotated_tile_to_place
 signal money_changed(new_value:int)
 
 var belt_manager:BeltManager
+var world:World
 var ui:UI
 var recipe_manager:RecipeManager=RecipeManager.new()
 var tile_states:TileStateManager=TileStateManager.new()
@@ -20,6 +21,9 @@ func init_state() -> void:
 	set_placable_tile(TileStateManager.TILES.belt)
 	set_tool(GameConstants.TOOL_TYPE.place)
 
+func sync():
+	update_money(0)
+
 func update_money(amount:int):
 	money+=amount
 	money_changed.emit(money)
@@ -33,7 +37,7 @@ func set_placable_tile(_tile:TileStateManager.TILES):
 
 func can_afford_tile():
 	return true
-	#return money>=tile_states.get_tile(tile).costw
+	#return money>=tile_states.get_tile(tile).cost
 
 func set_tool(tool_type:GameConstants.TOOL_TYPE):
 	ui.toggle_tile_picker_screen(tool_type==GameConstants.TOOL_TYPE.place,true)

@@ -1,17 +1,21 @@
 class_name UI
 extends CanvasLayer
 
-@onready var anim_player:AnimationPlayer=$MarginContainer/HBoxContainer/AnimationPlayer
+@onready var tile_picker_anim:AnimationPlayer=$MarginContainer/HBoxContainer/AnimationPlayer
 @onready var tile_preview:TilePreview=$MarginContainer/VBoxContainer/HBoxContainer/TilePreview
 @onready var money_label:Label=$MarginContainer/TopBar/Label
+@onready var transition_anim:AnimationPlayer=$Transition/AnimationPlayer
+@onready var change_grid_button:Button=$MarginContainer/BottomBar/Button
 
 var tile_picker_open:bool=false
 
 var current_screen:Control
+var transition_callback:Callable
 
 func _ready() -> void:
 	GameState.ui=self
 	GameState.money_changed.connect(self.on_money_changed)
+	GameState.sync()
 
 func on_money_changed(new_value:int):
 	money_label.text=str(new_value)+"$"
@@ -19,10 +23,10 @@ func on_money_changed(new_value:int):
 func toggle_tile_picker_screen(open:bool,check:bool=false):
 	if (open):
 		if (check and tile_picker_open): return
-		anim_player.play("tile_picker_open")
+		tile_picker_anim.play("tile_picker_open")
 	else:
 		if (check and !tile_picker_open): return
-		anim_player.play("tile_picker_close")
+		tile_picker_anim.play("tile_picker_close")
 
 func show_screen(screen:Control):
 	GameState.showing_screen=true
@@ -38,3 +42,18 @@ func on_tile_picker_opened():
 
 func on_tile_picker_closed():
 	tile_picker_open=false
+
+func start_transition(_callback:Callable):
+	transition_callback=_callback
+	transition_anim.play("transition_start")
+
+func middle_transition():
+	transition_callback.call()
+	await get_tree().create_timer(0.5).timeout
+	transition_anim.play("transition_end")
+
+func _change_grid() -> void:
+	start_transition(GameState.world.change_grid)
+
+func set_change_grid_button_text(text:String):
+	change_grid_button.text=text

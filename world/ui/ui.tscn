@@ -120,6 +120,74 @@ _data = {
 &"tile_picker_open": SubResource("Animation_2jtvl")
 }
 
+[sub_resource type="Animation" id="Animation_abnl4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-1300.0]
+}
+
+[sub_resource type="Animation" id="Animation_cdabw"]
+resource_name = "transition_end"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1300.0]
+}
+
+[sub_resource type="Animation" id="Animation_3pprp"]
+resource_name = "transition_start"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1300.0, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"middle_transition"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cdabw"]
+_data = {
+&"RESET": SubResource("Animation_abnl4"),
+&"transition_end": SubResource("Animation_cdabw"),
+&"transition_start": SubResource("Animation_3pprp")
+}
+
 [node name="UI" type="CanvasLayer" unique_id=884143875]
 script = ExtResource("1_2jtvl")
 
@@ -190,23 +258,23 @@ size_flags_vertical = 3
 
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1716659385 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("1_fmcf5")
+function_to_call_name = ""
 
 [node name="TilePickerOption2" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=550196283 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("1_fmcf5")
 tile = 1
+function_to_call_name = ""
 
 [node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption2" index="0" unique_id=2064562833]
 material = SubResource("ShaderMaterial_g30op")
 
 [node name="TilePickerOption7" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=2121589846 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = "flip"
 texture = ExtResource("1_fmcf5")
 tile = 1
+function_to_call_name = "flip"
 
 [node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption7" index="0" unique_id=2064562833]
 material = SubResource("ShaderMaterial_cdabw")
@@ -214,15 +282,15 @@ flip_h = true
 
 [node name="TilePickerOption3" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1823678049 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("7_b41bv")
 tile = 2
+function_to_call_name = ""
 
 [node name="TilePickerOption5" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=46080700 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("11_te1d7")
 tile = 3
+function_to_call_name = ""
 
 [node name="Buildings" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=703752539]
 visible = false
@@ -235,21 +303,21 @@ size_flags_vertical = 3
 
 [node name="TilePickerOption4" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1522163489 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("9_s1k7j")
 tile = 4
+function_to_call_name = ""
 
 [node name="TilePickerOption6" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1449680721 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("13_3pprp")
 tile = 7
+function_to_call_name = ""
 
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1132979155 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("15_e5lte")
 tile = 6
+function_to_call_name = ""
 
 [node name="Machines" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=1873459311]
 visible = false
@@ -262,9 +330,9 @@ size_flags_vertical = 3
 
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Machines/VBoxContainer" unique_id=663436585 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-function_to_call_name = ""
 texture = ExtResource("15_khixw")
 tile = 5
+function_to_call_name = ""
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/HBoxContainer" unique_id=2035277373]
 libraries/ = SubResource("AnimationLibrary_pmapg")
@@ -329,8 +397,35 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 20
 text = ":3"
 
+[node name="BottomBar" type="HBoxContainer" parent="MarginContainer" unique_id=954904856]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 1
+
+[node name="Button" type="Button" parent="MarginContainer/BottomBar" unique_id=43422164]
+layout_mode = 2
+text = "Power Grid"
+
+[node name="Transition" type="Control" parent="." unique_id=1725184960]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="Transition" unique_id=657297095]
+color = Color(0.17, 0.17, 0.17, 1)
+offset = Vector2(-1300, 0)
+polygon = PackedVector2Array(0, 0, 1252, 0, 1152, 648, -100, 648)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=678552386]
+libraries/ = SubResource("AnimationLibrary_cdabw")
+
 [connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_left_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button2" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_right_pressed"]
+[connection signal="pressed" from="MarginContainer/BottomBar/Button" to="." method="_change_grid"]
 
 [editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption2"]
 [editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption7"]

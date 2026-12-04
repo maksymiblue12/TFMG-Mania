@@ -30,6 +30,7 @@ func get_square_or_null(_id,x,y):
 	return grids[_id].get(Vector2i(x,y))
 
 func _input(event: InputEvent) -> void:
+	if (!visible): return
 	if (event is InputEventMouseMotion):
 		for k in grids.keys():
 			var v=grids[k]

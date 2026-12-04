@@ -26,6 +26,7 @@ func _ready() -> void:
 		just_placed=false
 		if (!animate_placement): return
 		(canvas_group.material as ShaderMaterial).set_shader_parameter("progress",1.0)
+		(canvas_group.material as ShaderMaterial).set_shader_parameter("color",Vector3(0.1,1.0,0.0))
 		var tween=create_tween()
 		tween.tween_property((canvas_group.material as ShaderMaterial),"shader_parameter/progress",0.0,0.4)
 		tween.play()
@@ -59,6 +60,7 @@ func get_copy():
 	return b
 
 func destroy():
+	(canvas_group.material as ShaderMaterial).set_shader_parameter("color",Vector3(1.0,0.0,0.0))
 	var tween=create_tween()
 	tween.tween_property((canvas_group.material as ShaderMaterial),"shader_parameter/progress",1.0,0.4)
 	tween.tween_callback(queue_free)
