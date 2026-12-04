@@ -90,6 +90,7 @@ offset_bottom = 60.0
 grow_horizontal = 2
 size_flags_horizontal = 6
 script = ExtResource("1_dlves")
+function_to_call_name = null
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2064562833]
 texture_filter = 1

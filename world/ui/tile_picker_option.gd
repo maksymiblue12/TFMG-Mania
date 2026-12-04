@@ -2,7 +2,7 @@ class_name TilePickerOption
 extends VBoxContainer
 
 @export var texture:Texture2D
-@export var scene:PackedScene
+@export var tile:TileStateManager.TILES
 @export var function_to_call_name:String
 
 @onready var sprite:TextureRect=$TextureRect
@@ -13,8 +13,7 @@ var cost:int
 
 func _ready() -> void:
 	sprite.texture=texture
-	# TODO: fix. maybe a GameConstant
-	cost=scene.instantiate().cost
+	cost=GameState.tile_states.get_tile(tile).cost
 	label.text=str(cost)+"$"
 	GameState.money_changed.connect(self.on_money_changed)
 
@@ -22,7 +21,7 @@ func _input(event: InputEvent) -> void:
 	if (!is_visible_in_tree() or GameState.showing_screen): return
 	if (event is InputEventMouseButton):
 		if (event.button_index==MOUSE_BUTTON_LEFT and sprite.get_rect().has_point(get_local_mouse_position())):
-			GameState.set_placable_tile(scene)
+			GameState.set_placable_tile(GameState.tile_states.get_tile(tile).scene)
 			if (!function_to_call_name.is_empty()):
 				GameState.tile_to_place.call(function_to_call_name)
 			GameState.ui.tile_preview.update_sprite(texture,[sprite.flip_h,sprite.flip_v],sprite.material)

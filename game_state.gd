@@ -6,6 +6,7 @@ signal money_changed(new_value:int)
 var belt_manager:BeltManager
 var ui:UI
 var recipe_manager:RecipeManager=RecipeManager.new()
+var tile_states:TileStateManager=TileStateManager.new()
 var tile_to_place:Building
 var tool:GameConstants.TOOL_TYPE
 
