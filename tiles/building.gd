@@ -1,7 +1,8 @@
 class_name Building
 extends Node2D
 
-@onready var sprite:Sprite2D=$Sprite2D
+@onready var sprite:Sprite2D=$CanvasGroup/Sprite2D
+@onready var canvas_group:CanvasGroup=$CanvasGroup
 
 var scene:PackedScene
 var components:PackedStringArray=PackedStringArray()
@@ -10,13 +11,24 @@ var square:Square
 var dir:GameConstants.DIRECTION=GameConstants.DIRECTION.UP
 var rotatable:bool=true
 
-var cost:int=10
+var animate_placement:bool=true
+var just_placed:bool=true
 
 func _init() -> void:
 	pass
 
 func _ready() -> void:
 	update_sprite_direction()
+	canvas_group.material=canvas_group.material.duplicate()
+	canvas_group.fit_margin=0
+	canvas_group.clear_margin=0
+	if (just_placed):
+		just_placed=false
+		if (!animate_placement): return
+		(canvas_group.material as ShaderMaterial).set_shader_parameter("progress",1.0)
+		var tween=create_tween()
+		tween.tween_property((canvas_group.material as ShaderMaterial),"shader_parameter/progress",0.0,0.4)
+		tween.play()
 
 func get_direction():
 	return dir
@@ -47,7 +59,10 @@ func get_copy():
 	return b
 
 func destroy():
-	queue_free()
+	var tween=create_tween()
+	tween.tween_property((canvas_group.material as ShaderMaterial),"shader_parameter/progress",1.0,0.4)
+	tween.tween_callback(queue_free)
+	tween.play()
 
 func _process(_delta: float) -> void:
 	pass

@@ -8,6 +8,7 @@ func _init() -> void:
 	scene=preload("res://tiles/machines/helpers/empty/empty.tscn")
 	components.append("multitile_part")
 	components.append("empty")
+	animate_placement=false
 
 func _ready() -> void:
 	super._ready()

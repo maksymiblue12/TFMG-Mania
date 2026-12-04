@@ -52,7 +52,7 @@ func get_square_relative(offset:Vector2):
 func _unhandled_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("mouse_left")):
 		if (!has_mouse): return
-		if (!has_tile and GameState.tool==GameConstants.TOOL_TYPE.place):
+		if (!has_tile and GameState.tool==GameConstants.TOOL_TYPE.place and GameState.can_afford_tile()):
 			var t=GameState.get_placable_tile()
 			if (!t.can_place_at(self)): return
 			set_tile(t)

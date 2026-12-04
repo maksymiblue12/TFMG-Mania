@@ -2,9 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://cl0cfvripa8yv" path="res://assets/textures/buildings/belt_splitter.png" id="1_itpua"]
 [ext_resource type="Script" uid="uid://b0auydybyk7ai" path="res://tiles/belts/belt_splitter/belt_splitter.gd" id="1_r7jhj"]
+[ext_resource type="Material" uid="uid://b26ij6hxmgiyj" path="res://assets/shaders/dissolve.tres" id="2_xonds"]
 
 [node name="BeltSplitter" type="Node2D" unique_id=1069482665]
 script = ExtResource("1_r7jhj")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=481997967]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1534656751]
+material = ExtResource("2_xonds")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=481997967]
 texture = ExtResource("1_itpua")

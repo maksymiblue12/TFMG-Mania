@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://fy08ms5jpe70" path="res://tiles/belts/belt_merger/belt_merger.gd" id="1_2fk5n"]
 [ext_resource type="Texture2D" uid="uid://c34n1d2q3n1om" path="res://assets/textures/buildings/belt_merger.png" id="1_yjohg"]
+[ext_resource type="Material" uid="uid://b26ij6hxmgiyj" path="res://assets/shaders/dissolve.tres" id="2_0s51i"]
 
 [node name="BeltMerger" type="Node2D" unique_id=1968884375]
 script = ExtResource("1_2fk5n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514271449]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=2060164032]
+material = ExtResource("2_0s51i")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1514271449]
 texture = ExtResource("1_yjohg")

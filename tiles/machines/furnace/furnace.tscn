@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://b1hiaiuex2kk4" path="res://tiles/machines/furnace/furnace.gd" id="1_1i6bx"]
 [ext_resource type="Texture2D" uid="uid://e17vsia1d8gj" path="res://assets/textures/buildings/furnace.png" id="1_kbsf7"]
+[ext_resource type="Material" uid="uid://b26ij6hxmgiyj" path="res://assets/shaders/dissolve.tres" id="2_7ed1s"]
 
 [node name="Furnace" type="Node2D" unique_id=532590499]
 script = ExtResource("1_1i6bx")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=931130675]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1301472133]
+material = ExtResource("2_7ed1s")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=931130675]
 texture = ExtResource("1_kbsf7")
 
 [node name="Timer" type="Timer" parent="." unique_id=1980401067]

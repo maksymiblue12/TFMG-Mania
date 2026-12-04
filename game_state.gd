@@ -7,6 +7,7 @@ var belt_manager:BeltManager
 var ui:UI
 var recipe_manager:RecipeManager=RecipeManager.new()
 var tile_states:TileStateManager=TileStateManager.new()
+var tile:TileStateManager.TILES
 var tile_to_place:Building
 var tool:GameConstants.TOOL_TYPE
 
@@ -16,7 +17,7 @@ var money:int=0
 
 
 func init_state() -> void:
-	set_placable_tile(load("res://tiles/belts/belt/belt.tscn"))
+	set_placable_tile(TileStateManager.TILES.belt)
 	set_tool(GameConstants.TOOL_TYPE.place)
 
 func update_money(amount:int):
@@ -26,8 +27,13 @@ func update_money(amount:int):
 func get_placable_tile():
 	return tile_to_place.get_copy()
 
-func set_placable_tile(tile:PackedScene):
-	tile_to_place=tile.instantiate()
+func set_placable_tile(_tile:TileStateManager.TILES):
+	tile_to_place=tile_states.get_tile(_tile).scene.instantiate()
+	tile=_tile
+
+func can_afford_tile():
+	return true
+	#return money>=tile_states.get_tile(tile).costw
 
 func set_tool(tool_type:GameConstants.TOOL_TYPE):
 	ui.toggle_tile_picker_screen(tool_type==GameConstants.TOOL_TYPE.place,true)

@@ -190,23 +190,23 @@ size_flags_vertical = 3
 
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1716659385 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-texture = ExtResource("1_fmcf5")
 function_to_call_name = ""
+texture = ExtResource("1_fmcf5")
 
 [node name="TilePickerOption2" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=550196283 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = ""
 texture = ExtResource("1_fmcf5")
 tile = 1
-function_to_call_name = ""
 
 [node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption2" index="0" unique_id=2064562833]
 material = SubResource("ShaderMaterial_g30op")
 
 [node name="TilePickerOption7" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=2121589846 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = "flip"
 texture = ExtResource("1_fmcf5")
 tile = 1
-function_to_call_name = "flip"
 
 [node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption7" index="0" unique_id=2064562833]
 material = SubResource("ShaderMaterial_cdabw")
@@ -214,15 +214,15 @@ flip_h = true
 
 [node name="TilePickerOption3" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1823678049 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = ""
 texture = ExtResource("7_b41bv")
 tile = 2
-function_to_call_name = ""
 
 [node name="TilePickerOption5" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=46080700 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = ""
 texture = ExtResource("11_te1d7")
 tile = 3
-function_to_call_name = ""
 
 [node name="Buildings" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=703752539]
 visible = false
@@ -235,21 +235,21 @@ size_flags_vertical = 3
 
 [node name="TilePickerOption4" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1522163489 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = ""
 texture = ExtResource("9_s1k7j")
 tile = 4
-function_to_call_name = ""
 
 [node name="TilePickerOption6" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1449680721 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = ""
 texture = ExtResource("13_3pprp")
 tile = 7
-function_to_call_name = ""
 
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1132979155 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = ""
 texture = ExtResource("15_e5lte")
 tile = 6
-function_to_call_name = ""
 
 [node name="Machines" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=1873459311]
 visible = false
@@ -262,9 +262,9 @@ size_flags_vertical = 3
 
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Machines/VBoxContainer" unique_id=663436585 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
+function_to_call_name = ""
 texture = ExtResource("15_khixw")
 tile = 5
-function_to_call_name = ""
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/HBoxContainer" unique_id=2035277373]
 libraries/ = SubResource("AnimationLibrary_pmapg")

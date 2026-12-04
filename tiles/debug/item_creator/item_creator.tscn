@@ -2,11 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://du0qb2t2j7mey" path="res://assets/textures/buildings/item_creator.png" id="1_enb3j"]
 [ext_resource type="Script" uid="uid://dthn1ctd33m02" path="res://tiles/debug/item_creator/item_creator.gd" id="1_hphn8"]
+[ext_resource type="Material" uid="uid://b26ij6hxmgiyj" path="res://assets/shaders/dissolve.tres" id="2_7b8f2"]
 
 [node name="ItemCreator" type="Node2D" unique_id=382922023]
 script = ExtResource("1_hphn8")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=852147232]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=543967801]
+material = ExtResource("2_7b8f2")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=852147232]
 texture = ExtResource("1_enb3j")
 
 [node name="Timer" type="Timer" parent="." unique_id=1444450314]
