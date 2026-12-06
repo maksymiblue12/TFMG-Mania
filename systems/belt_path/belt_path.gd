@@ -6,6 +6,7 @@ var BELT_ITEM=preload("res://systems/belt_path/belt_item.tscn")
 var _id:int
 
 var curve:Curve2D
+var line:Line2D
 
 var segments:Array[BasicBelt]=[]
 
@@ -18,6 +19,11 @@ var item_spacing:float=30.0
 
 func _ready() -> void:
 	curve=Curve2D.new()
+	line=Line2D.new()
+	add_child(line)
+	line.default_color=Color(0.017, 1.0, 0.0, 0.0)
+	line.z_index=10
+	line.points=curve.get_baked_points()
 
 func get_distance_to_last():
 	if (items.is_empty()):
@@ -37,6 +43,8 @@ func add_belt(belt:BasicBelt):
 	belt.end_curve_index=curve.point_count-1
 	length=curve.get_baked_length()
 
+	line.points=curve.get_baked_points()
+
 func add_belt_before(belt:BasicBelt):
 	belt.belt_path=self
 	if (!segments.is_empty()): segments[0].acceptor_active=false
@@ -46,6 +54,7 @@ func add_belt_before(belt:BasicBelt):
 	var old_l=length
 	var p=belt.get_points_for_path()
 	p.reverse()
+	belt.end_curve_index=p.size()
 	var j=-1
 	for i in p:
 		j+=1
@@ -59,6 +68,8 @@ func add_belt_before(belt:BasicBelt):
 	for i in items:
 		i.offset+=l_diff
 
+	line.points=curve.get_baked_points()
+
 func merge(other:BeltPath):
 	if (other._id==_id): return
 	for s in other.segments:
@@ -68,6 +79,8 @@ func merge(other:BeltPath):
 		i.offset+=length
 	items=other.items+items
 	GameState.belt_manager.remove_path(other)
+
+	line.points=curve.get_baked_points()
 
 func remove_from_front(belt:BasicBelt):
 	segments.pop_back()
@@ -84,6 +97,8 @@ func remove_from_front(belt:BasicBelt):
 	for i in range(belt.end_curve_index-belt.start_curve_index+1):
 		curve.remove_point(belt.end_curve_index-i)
 	length=curve.get_baked_length()
+
+	line.points=curve.get_baked_points()
 
 func remove_from_back(belt:BasicBelt):
 	segments.pop_front()
@@ -105,6 +120,8 @@ func remove_from_back(belt:BasicBelt):
 		s.start_curve_index-=belt.end_curve_index+1
 		s.end_curve_index-=belt.end_curve_index+1
 	length=curve.get_baked_length()
+
+	line.points=curve.get_baked_points()
 
 func split(belt:BasicBelt):
 	var i=segments.find(belt)

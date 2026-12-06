@@ -34,7 +34,7 @@ var NEXT_DIRECTION={
 	DIRECTION.DOWN:DIRECTION.LEFT
 }
 
-enum ITEM_TYPE {NONE,raw_iron,iron,raw_copper,copper,raw_gold,gold,coal}
+enum ITEM_TYPE {NONE,raw_iron,iron,coal,raw_copper,copper,raw_gold,gold,bronze,steel,}
 var ITEM_TYPE_TO_ID={}
 var STRING_TO_ITEM_TYPE={}
 var ITEM_TYPE_TO_TEXTURE={}
@@ -47,13 +47,14 @@ func register_item(type,id,string,asset,cost):
 	ITEM_TYPE_TO_VALUE[type]=cost
 
 func _init() -> void:
-	register_item(ITEM_TYPE.iron,0,"iron",preload("res://assets/textures/items/iron.png"),10)
-	register_item(ITEM_TYPE.raw_iron,1,"raw_iron",preload("res://assets/textures/items/raw_iron.png"),10)
-	register_item(ITEM_TYPE.copper,2,"copper",preload("res://assets/textures/items/copper.png"),10)
-	register_item(ITEM_TYPE.raw_copper,3,"raw_copper",preload("res://assets/textures/items/raw_copper.png"),10)
-	register_item(ITEM_TYPE.gold,4,"gold",preload("res://assets/textures/items/gold.png"),10)
+	register_item(ITEM_TYPE.raw_iron,0,"raw_iron",preload("res://assets/textures/items/raw_iron.png"),5)
+	register_item(ITEM_TYPE.iron,1,"iron",preload("res://assets/textures/items/iron.png"),15)
+	register_item(ITEM_TYPE.coal,2,"coal",preload("res://assets/textures/items/coal.png"),5)
+	register_item(ITEM_TYPE.raw_copper,3,"raw_copper",preload("res://assets/textures/items/raw_copper.png"),7)
+	register_item(ITEM_TYPE.copper,4,"copper",preload("res://assets/textures/items/copper.png"),20)
 	register_item(ITEM_TYPE.raw_gold,5,"raw_gold",preload("res://assets/textures/items/raw_gold.png"),10)
-	register_item(ITEM_TYPE.coal,6,"coal",preload("res://assets/textures/items/coal.png"),10)
-
+	register_item(ITEM_TYPE.gold,6,"gold",preload("res://assets/textures/items/gold.png"),25)
+	register_item(ITEM_TYPE.bronze,7,"bronze",preload("res://assets/textures/items/bronze.png"),32)
+	register_item(ITEM_TYPE.steel,8,"steel",preload("res://assets/textures/items/steel.png"),32)
 
 enum TOOL_TYPE {interact,place,destroy}

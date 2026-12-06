@@ -15,4 +15,5 @@ noise = SubResource("FastNoiseLite_jkiu7")
 [resource]
 shader = ExtResource("1_jkiu7")
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_jkiu7")
+shader_parameter/color = Vector3(0, 0.9, 1)
 shader_parameter/progress = 0.0

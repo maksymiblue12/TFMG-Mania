@@ -29,9 +29,9 @@ func _input(event: InputEvent) -> void:
 
 func on_money_changed(new_value:int):
 	if (new_value>=cost):
-		label.add_theme_color_override("font_color",Color.FOREST_GREEN)
+		label.add_theme_color_override("font_color",Color(0.156, 0.65, 0.156, 1.0))
 	else:
-		label.add_theme_color_override("font_color",Color.DARK_RED)
+		label.add_theme_color_override("font_color",Color(1.0,0.0,0.0))
 
 func _on_mouse_entered() -> void:
 	anim_player.play("hover_over_tile_picker_option")
