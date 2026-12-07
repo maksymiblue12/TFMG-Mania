@@ -10,12 +10,16 @@ void fragment() {
 	vec2 pixel_pos=UV*vec2(tex_size);
 	vec2 uv=floor(UV*vec2(100.0,100.0))/vec2(100.0,100.0);
 
+	vec4 og=texture(screen_texture,SCREEN_UV);
+
 	float noise=texture(noise_texture,uv).r;
-	if (noise<progress-0.03) {
+	if (og.a<0.01) {
+		discard;
+	} else if (noise<progress-0.03) {
 		discard;
 	} else if (noise<progress) {
 		COLOR=vec4(color,1.0);
 	} else {
-		COLOR=texture(screen_texture,SCREEN_UV);
+		COLOR=og;
 	}
 }
