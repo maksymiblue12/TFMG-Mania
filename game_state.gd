@@ -8,6 +8,8 @@ var world:World
 var ui:UI
 var recipe_manager:RecipeManager=RecipeManager.new()
 var tile_states:TileStateManager=TileStateManager.new()
+var easter_eggs:EasterEggs=EasterEggs.new()
+
 var tile:TileStateManager.TILES
 var tile_to_place:Building
 var tool:GameConstants.TOOL_TYPE
@@ -48,3 +50,4 @@ func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("rotate_building")):
 		tile_to_place.rotate_tile()
 		rotated_tile_to_place.emit()
+	easter_eggs._input(event)

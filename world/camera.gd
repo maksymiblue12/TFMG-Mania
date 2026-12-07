@@ -13,6 +13,9 @@ func _init() -> void:
 	zoom=Vector2(1/pow(zoom_out_amount,staring_zoom_out_level),1/pow(zoom_out_amount,staring_zoom_out_level))
 	position=staring_position
 
+func set_active_grid(grid:Grid):
+	position=grid.grids[1]["center"]
+
 func _unhandled_input(event: InputEvent) -> void:
 	if (GameState.showing_screen): return
 	if (event is InputEventMouseMotion):

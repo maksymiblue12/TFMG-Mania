@@ -56,7 +56,7 @@ def sync_item_registers():
 		f.write("\n".join(lines))
 	print(" ok")
 
-	print("Synced items")
+	print("Synced items\n")
 
 def sync_item_assets():
 	print("Syncing item assets")
@@ -74,13 +74,15 @@ def sync_item_assets():
 	for k,v in assets.items():
 		print(f"Fetching {k}")
 		if (v=="failed"):
-			img=Image.open(f"./assets/textures/items/frog.png")
+			img=Image.open(f"./assets/textures/items/none.png")
 			img.save(f"./assets/textures/items/{k}")
 			continue
 		img_data=SESSION.get(f"{SCRIPT_URL}?get_type=drive&_id={v}").content
 		img=Image.open(BytesIO(img_data)).convert("RGBA")
 		img.save(f"./assets/textures/items/{k}")
 
+	print("Synced item assets\n")
 
-# sync_item_registers()
+
+sync_item_registers()
 sync_item_assets()

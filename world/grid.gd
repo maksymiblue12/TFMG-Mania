@@ -11,6 +11,7 @@ func _ready() -> void:
 
 func create_grid(start:Vector2,width:int,height:int):
 	grids[grid_id]={"size":Vector2(width,height),"bounds":Rect2(start,Vector2(width,height)*GameConstants.SQUARE_SIZE),"selected":Vector2i.ZERO}
+	grids[grid_id]["center"]=grids[grid_id]["bounds"].get_center()
 	for i in range(width):
 		for j in range(height):
 			create_square(start,i,j,grid_id)

@@ -6,6 +6,7 @@ uniform int border_size:hint_range(0, 50, 1)=13;
 void fragment() {
 	ivec2 tex_size=textureSize(TEXTURE,0);
 	vec2 pixel_pos=UV*vec2(tex_size);
+
 	float EPSILON=0.1;
 	vec2 uv=UV;
 

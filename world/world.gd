@@ -20,8 +20,10 @@ func change_grid():
 		power_grid.visible=true
 		GameState.ui.set_change_grid_button_text("Main Grid")
 		current_grid=GRIDS.power
+		$Camera.set_active_grid(power_grid)
 	elif (current_grid==GRIDS.power):
 		main_grid.visible=true
 		power_grid.visible=false
 		GameState.ui.set_change_grid_button_text("Power Grid")
 		current_grid=GRIDS.main
+		$Camera.set_active_grid(main_grid)

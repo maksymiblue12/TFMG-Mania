@@ -1,6 +1,9 @@
 class_name BasicBelt
 extends ItemInterface
 
+const FROG=preload("res://assets/textures/buildings/frog.png")
+const NORMAL=preload("res://assets/textures/buildings/belt.png")
+
 var belt_path:BeltPath
 var start_curve_index:int=0
 var end_curve_index:int=0
@@ -11,6 +14,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
+	GameState.easter_eggs.frog_belt.connect(self.toggle_frog)
+	if (GameState.easter_eggs.frog_belts_on):
+		toggle_frog(true)
 
 func calculate_animation_speed(item_speed:float):
 	var anim_speed:float=item_speed/sprite.texture.get_size().y
@@ -35,3 +41,11 @@ func copy_to(tile):
 func destroy():
 	super.destroy()
 	belt_path.split(self)
+
+func toggle_frog(on:bool):
+	if (on):
+		(sprite.material as ShaderMaterial).set_shader_parameter("border_size",0)
+		sprite.texture=FROG
+	else:
+		(sprite.material as ShaderMaterial).set_shader_parameter("border_size",13)
+		sprite.texture=NORMAL
