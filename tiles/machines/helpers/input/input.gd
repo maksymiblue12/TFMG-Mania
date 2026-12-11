@@ -21,6 +21,7 @@ func can_accept_item(item_type:GameConstants.ITEM_TYPE,from_dir:GameConstants.DI
 	return controller.can_accept_item(special_name,item_type,from_dir)
 
 func on_mouse_enter(enter:bool,interaction:bool):
+	if (!controller): return
 	if (!enter):
 		controller.square.stop_highlight()
 	elif (interaction and enter):

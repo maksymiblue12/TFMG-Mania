@@ -18,3 +18,6 @@ custom_minimum_size = Vector2(60, 60)
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pijsi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1051312292]
+modulate = Color(1, 1, 1, 0.49803922)

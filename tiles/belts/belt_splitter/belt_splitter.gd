@@ -16,6 +16,7 @@ var current_dir:GameConstants.DIRECTION=GameConstants.OPPOSITE_DIRECTION[dir]
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/belts/belt_splitter/belt_splitter.tscn")
+	preview_image=preload("res://assets/textures/buildings/belt_splitter.png")
 	components.append("belt_splitter")
 
 func _ready() -> void:

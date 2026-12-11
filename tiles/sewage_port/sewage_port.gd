@@ -4,6 +4,7 @@ extends ItemAcceptor
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/sewage_port/sewage_port.tscn")
+	preview_image=preload("res://assets/textures/buildings/sewage_port.png")
 	components.append("sewage_port")
 	rotatable=false
 

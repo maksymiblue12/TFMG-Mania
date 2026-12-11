@@ -23,14 +23,17 @@ func on_belt_added(belt:Belt):
 	var sq=belt.square
 	var back_tile=sq.get_direction_neighbours()[GameConstants.OPPOSITE_DIRECTION[belt.dir]]
 	var front_tile=sq.get_direction_neighbours()[belt.dir]
+	var worked:bool=false
 	if (is_belt(back_tile,belt.dir) and !is_belt_front(front_tile,belt.dir)):
-		back_tile.tile.belt_path.add_belt(belt)
+		worked=back_tile.tile.belt_path.add_belt(belt)
 	elif (!is_belt(back_tile,belt.dir) and is_belt_front(front_tile,belt.dir)):
-		front_tile.tile.belt_path.add_belt_before(belt)
+		worked=front_tile.tile.belt_path.add_belt_before(belt)
 	elif (is_belt(back_tile,belt.dir) and is_belt_front(front_tile,belt.dir)):
-		back_tile.tile.belt_path.add_belt(belt)
-		belt.belt_path.merge(front_tile.tile.belt_path)
+		worked=back_tile.tile.belt_path.add_belt(belt)
+		if (worked): belt.belt_path.merge(front_tile.tile.belt_path)
 	else:
+		new_belt_path(belt)
+	if (!worked):
 		new_belt_path(belt)
 
 func on_belt_corner_added(belt:BeltCorner):
@@ -38,15 +41,21 @@ func on_belt_corner_added(belt:BeltCorner):
 	var bd=GameConstants.OPPOSITE_DIRECTION[belt.get_starting_direction()]
 	var back_tile=sq.get_direction_neighbours()[belt.get_starting_direction()]
 	var front_tile=sq.get_direction_neighbours()[belt.get_direction()]
+	var worked:bool=false
 	if (is_belt(back_tile,bd) and !is_belt_front(front_tile,belt.get_direction())):
-		back_tile.tile.belt_path.add_belt(belt)
+		worked=back_tile.tile.belt_path.add_belt(belt)
 	elif (!is_belt(back_tile,bd) and is_belt_front(front_tile,belt.get_direction())):
-		front_tile.tile.belt_path.add_belt_before(belt)
+		worked=front_tile.tile.belt_path.add_belt_before(belt)
 	elif (is_belt(back_tile,bd) and is_belt_front(front_tile,belt.get_direction())):
-		back_tile.tile.belt_path.add_belt(belt)
-		belt.belt_path.merge(front_tile.tile.belt_path)
+		worked=back_tile.tile.belt_path.add_belt(belt)
+		if (worked): belt.belt_path.merge(front_tile.tile.belt_path)
 	else:
 		new_belt_path(belt)
+	if (!worked):
+		new_belt_path(belt)
+
+func on_belt_launcher_added(belt:BeltLauncher):
+	new_belt_path(belt)
 
 func new_belt_path(belt:BasicBelt):
 	var p:BeltPath=BELT_PATH.instantiate()

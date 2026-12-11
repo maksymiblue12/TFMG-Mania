@@ -7,6 +7,8 @@ extends Node2D
 var scene:PackedScene
 var components:PackedStringArray=PackedStringArray()
 
+var preview_image:Texture2D
+
 var square:Square
 var dir:GameConstants.DIRECTION=GameConstants.DIRECTION.UP
 var rotatable:bool=true
@@ -65,6 +67,16 @@ func destroy():
 	tween.tween_property((canvas_group.material as ShaderMaterial),"shader_parameter/progress",1.0,0.4)
 	tween.tween_callback(queue_free)
 	tween.play()
+
+func highlight_preview(sq:Square):
+	if (!sq): return
+	sq.set_image(preview_image,GameConstants.SQUARE_SIZE/2,get_direction())
+
+func stop_preview(_sq:Square):
+	pass
+
+func preview_input(event:InputEvent):
+	pass
 
 func _process(_delta: float) -> void:
 	pass

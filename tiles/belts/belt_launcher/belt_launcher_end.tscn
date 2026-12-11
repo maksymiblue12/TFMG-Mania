@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cygkfquw3eeov"]
+
+[ext_resource type="Material" uid="uid://b26ij6hxmgiyj" path="res://assets/shaders/dissolve.tres" id="1_iocax"]
+[ext_resource type="Script" uid="uid://cq36ej2f2m7ii" path="res://tiles/belts/belt_launcher/belt_launcher_end.gd" id="1_uue60"]
+[ext_resource type="Texture2D" uid="uid://byyrcwa8qfh8" path="res://assets/textures/buildings/belt_launcher_end.png" id="2_uue60"]
+
+[node name="BeltLauncherEnd" type="Node2D" unique_id=1470745556]
+script = ExtResource("1_uue60")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1865511177]
+material = ExtResource("1_iocax")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1880667299]
+texture = ExtResource("2_uue60")

@@ -52,6 +52,7 @@ func get_ejector_direction():
 	return get_direction()
 
 func try_set_ejector_item(item_type:GameConstants.ITEM_TYPE):
+	if (!ejector_active): return false
 	if (item_to_eject==GameConstants.ITEM_TYPE.NONE):
 		item_to_eject=item_type
 		return true

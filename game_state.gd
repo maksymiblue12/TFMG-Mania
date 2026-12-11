@@ -51,3 +51,4 @@ func _input(event: InputEvent) -> void:
 		tile_to_place.rotate_tile()
 		rotated_tile_to_place.emit()
 	easter_eggs._input(event)
+	tile_to_place.preview_input(event)

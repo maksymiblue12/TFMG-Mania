@@ -7,6 +7,7 @@ var _id:int
 
 var curve:Curve2D
 var line:Line2D
+var SHOW_LINE:bool=false
 
 var segments:Array[BasicBelt]=[]
 
@@ -15,15 +16,24 @@ var wants_to_push:bool=false
 
 var length:float=0.0
 var speed:float=100.0
+var speed_modifier:float=1.0
 var item_spacing:float=30.0
+
+var isolated:bool=false
 
 func _ready() -> void:
 	curve=Curve2D.new()
 	line=Line2D.new()
 	add_child(line)
-	line.default_color=Color(0.017, 1.0, 0.0, 0.0)
+	if (SHOW_LINE):
+		line.default_color=Color(0.017, 1.0, 0.0, 1.0)
+	else:
+		line.default_color=Color(0,0,0,0)
 	line.z_index=10
 	line.points=curve.get_baked_points()
+
+func get_speed():
+	return speed*speed_modifier
 
 func get_distance_to_last():
 	if (items.is_empty()):
@@ -31,26 +41,29 @@ func get_distance_to_last():
 	return items[-1].offset
 
 func add_belt(belt:BasicBelt):
+	if (isolated): return false
 	belt.belt_path=self
 	if (!segments.is_empty()):
 		segments[-1].disable_ejector()
 		belt.disable_acceptor()
 	segments.append(belt)
 	belt.start_curve_index=curve.point_count
-	belt.calculate_animation_speed(speed)
+	belt.calculate_animation_speed(get_speed())
 	for i in belt.get_points_for_path():
 		curve.add_point(i)
 	belt.end_curve_index=curve.point_count-1
 	length=curve.get_baked_length()
 
 	line.points=curve.get_baked_points()
+	return true
 
 func add_belt_before(belt:BasicBelt):
+	if (isolated): return false
 	belt.belt_path=self
 	if (!segments.is_empty()): segments[0].acceptor_active=false
 	segments.insert(0,belt)
 	belt.start_curve_index=0
-	belt.calculate_animation_speed(speed)
+	belt.calculate_animation_speed(get_speed())
 	var old_l=length
 	var p=belt.get_points_for_path()
 	p.reverse()
@@ -69,9 +82,10 @@ func add_belt_before(belt:BasicBelt):
 		i.offset+=l_diff
 
 	line.points=curve.get_baked_points()
+	return true
 
 func merge(other:BeltPath):
-	if (other._id==_id): return
+	if (other._id==_id or other.isolated): return
 	for s in other.segments:
 		add_belt(s)
 	for i in other.items:
@@ -181,12 +195,12 @@ func on_ejected_item():
 func set_speed(new_speed:float):
 	speed=new_speed
 	for s in segments:
-		s.calculate_animation_speed(speed)
+		s.calculate_animation_speed(get_speed())
 
 func _process(delta: float) -> void:
 	if (items.is_empty()): return
 
-	var move=speed*delta
+	var move=get_speed()*delta
 	for i in range(items.size()):
 		var item=items[i]
 		var max_offset

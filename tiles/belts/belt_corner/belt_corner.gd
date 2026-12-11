@@ -6,6 +6,7 @@ var flipped:bool=false
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/belts/belt_corner/belt_corner.tscn")
+	preview_image=preload("res://assets/textures/buildings/belt.png")
 	components.append("belt_corner")
 	dir=GameConstants.DIRECTION.RIGHT
 

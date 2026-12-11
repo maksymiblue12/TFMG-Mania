@@ -7,6 +7,7 @@ var current_dir:GameConstants.DIRECTION=dir
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/belts/belt_merger/belt_merger.tscn")
+	preview_image=preload("res://assets/textures/buildings/belt_merger.png")
 	components.append("belt_merger")
 
 func _ready() -> void:

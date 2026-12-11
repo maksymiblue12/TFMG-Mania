@@ -30,6 +30,8 @@ func create(_grid,x,y,_grid_id):
 	panel.add_theme_stylebox_override("panel",s)
 	stylebox=s
 
+	GameState.rotated_tile_to_place.connect(self.reload_preview)
+
 func get_neighbours():
 	return [
 		grid.get_square_or_null(grid_id,x_index-1,y_index),
@@ -63,6 +65,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			has_tile=false
 
 func set_tile(_tile:Node2D,reparent_instead:bool=false):
+	stop_highlight()
 	has_tile=true
 	tile=_tile
 	tile.z_index=1
@@ -72,14 +75,28 @@ func set_tile(_tile:Node2D,reparent_instead:bool=false):
 	else:
 		add_child(tile)
 
+func set_image(texture:Texture2D,offset:Vector2,texture_rotation:GameConstants.DIRECTION):
+	$Sprite2D.texture=texture
+	$Sprite2D.position=offset
+	$Sprite2D.rotation_degrees=GameConstants.DIRECTION_TO_ROTATION[texture_rotation]
+
+func reload_preview():
+	if (!has_mouse or has_tile): return
+	if (!GameState.get_placable_tile().can_place_at(self)):
+		stop_highlight()
+		return
+	highlight(false)
+
 func highlight(interaction:bool):
 	if (interaction):
 		modulate=Color(1.0, 0.8, 0.8, 1.0)
 	else:
-		stylebox.bg_color=Color(0.0, 0.033, 1.0, 0.25)
+		GameState.tile_to_place.highlight_preview(self)
 
 func stop_highlight():
 	modulate=Color(1,1,1)
+	set_image(null,Vector2.ZERO,GameConstants.DIRECTION.UP)
+	GameState.tile_to_place.stop_preview(self)
 	stylebox.bg_color=Color(0.0, 0.0, 0.0, 0.0)
 
 func _on_mouse_entered() -> void:

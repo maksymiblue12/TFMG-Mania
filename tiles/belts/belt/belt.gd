@@ -4,6 +4,7 @@ extends BasicBelt
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/belts/belt/belt.tscn")
+	preview_image=preload("res://assets/textures/buildings/belt.png")
 	components.append("belt")
 
 func get_points_for_path():

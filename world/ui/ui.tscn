@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://w6noslxqssk3" path="res://world/ui/tile_picker_tab_container.gd" id="2_24ijs"]
 [ext_resource type="Shader" uid="uid://bpqxn7w608tnx" path="res://assets/shaders/belt_corner_animation.gdshader" id="6_o2uhh"]
 [ext_resource type="Texture2D" uid="uid://c34n1d2q3n1om" path="res://assets/textures/buildings/belt_merger.png" id="7_b41bv"]
+[ext_resource type="Texture2D" uid="uid://ca7awjcbqhc2l" path="res://assets/textures/buildings/belt_launcher_start.png" id="8_3pprp"]
 [ext_resource type="Texture2D" uid="uid://dudgkh1miulas" path="res://assets/textures/buildings/item_black_hole.png" id="9_s1k7j"]
 [ext_resource type="Texture2D" uid="uid://cl0cfvripa8yv" path="res://assets/textures/buildings/belt_splitter.png" id="11_te1d7"]
 [ext_resource type="Texture2D" uid="uid://du0qb2t2j7mey" path="res://assets/textures/buildings/item_creator.png" id="13_3pprp"]
@@ -292,6 +293,12 @@ texture = ExtResource("11_te1d7")
 tile = 3
 function_to_call_name = ""
 
+[node name="TilePickerOption4" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1558688323 instance=ExtResource("2_2jtvl")]
+layout_mode = 2
+texture = ExtResource("8_3pprp")
+tile = 4
+function_to_call_name = ""
+
 [node name="Buildings" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=703752539]
 visible = false
 layout_mode = 2
@@ -304,19 +311,19 @@ size_flags_vertical = 3
 [node name="TilePickerOption4" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1522163489 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("9_s1k7j")
-tile = 4
+tile = 5
 function_to_call_name = ""
 
 [node name="TilePickerOption6" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1449680721 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("13_3pprp")
-tile = 7
+tile = 8
 function_to_call_name = ""
 
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Buildings/VBoxContainer" unique_id=1132979155 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("15_e5lte")
-tile = 6
+tile = 7
 function_to_call_name = ""
 
 [node name="Machines" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=1873459311]
@@ -331,7 +338,7 @@ size_flags_vertical = 3
 [node name="TilePickerOption" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Machines/VBoxContainer" unique_id=663436585 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
 texture = ExtResource("15_khixw")
-tile = 5
+tile = 6
 function_to_call_name = ""
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/HBoxContainer" unique_id=2035277373]

@@ -3,7 +3,7 @@ extends VBoxContainer
 
 @export var texture:Texture2D
 @export var tile:TileStateManager.TILES
-@export var function_to_call_name:String
+@export var function_to_call_name:String=""
 
 @onready var sprite:TextureRect=$TextureRect
 @onready var anim_player:AnimationPlayer=$AnimationPlayer

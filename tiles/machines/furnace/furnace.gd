@@ -16,6 +16,7 @@ var processing_recipe:bool=false
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/machines/furnace/furnace.tscn")
+	preview_image=preload("res://assets/textures/buildings/furnace.png")
 	size=Vector2(3,2)
 	special_tiles={
 		"input":{"position":Vector2(0,0),"type":"input"},
@@ -24,9 +25,6 @@ func _init() -> void:
 	}
 	controller_position=Vector2(1,0)
 	set_recipe(GameState.recipe_manager.get_recipes("furnace")[0])
-
-func _ready() -> void:
-	super._ready()
 
 func get_direction():
 	return GameConstants.NEXT_DIRECTION[dir]

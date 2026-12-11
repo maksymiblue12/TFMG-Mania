@@ -1,7 +1,7 @@
 class_name TileStateManager
 extends Node2D
 
-enum TILES {belt,belt_corner,belt_merger,belt_splitter,item_black_hole,furnace,sewage_port,item_creator}
+enum TILES {belt,belt_corner,belt_merger,belt_splitter,belt_launcher,item_black_hole,furnace,sewage_port,item_creator}
 
 var states={
 	TILES.belt:{
@@ -18,6 +18,10 @@ var states={
 	},
 	TILES.belt_splitter:{
 		"scene":preload("res://tiles/belts/belt_splitter/belt_splitter.tscn"),
+		"cost":10
+	},
+	TILES.belt_launcher:{
+		"scene":preload("res://tiles/belts/belt_launcher/belt_launcher.tscn"),
 		"cost":10
 	},
 	TILES.item_black_hole:{
