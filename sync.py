@@ -84,26 +84,22 @@ def sync_item_assets():
 	print("Synced item assets\n")
 
 def sync_building_assets():
-	print("Syncing item assets")
+	print("Syncing machine assets")
 
-	# do this differently
-	# print("Fetching data from the web ...",end="")
-	# data=SESSION.get(f"{SCRIPT_URL}?search_type=sheets&type=item").json()
-	# print(" ok")
-
-	data=["sewage_port.png","item_creator.png","item_black_hole.png","incinerator.png","furnace.png","belt.png","belt_splitter.png","belt_merger","belt_launcher_start.png","belt_launcher_end.png"]
+	print("Fetching data from the web ...",end="")
+	data=SESSION.get(f"{SCRIPT_URL}?search_type=sheets&type=machine").json()
+	print(" ok")
 
 	assets={}
 	for item in data:
-		print(f"Finding asset for '{item}'")
-		data=SESSION.get(f"{SCRIPT_URL}?search_type=drive&path=assets%2Fitems%2F{item}").json()
-		assets[item["item_image_name"]]=("failed" if data.get("failed",False) else data["_id"])
+		print(f"Finding asset for '{item['machine_name']}'")
+		data=SESSION.get(f"{SCRIPT_URL}?search_type=drive&path=assets%2Fbuildings%2F{item['machine_image_name']}").json()
+		assets[item["machine_image_name"]]=("failed" if data.get("failed",False) else data["_id"])
 
 	for k,v in assets.items():
 		print(f"Fetching {k}")
 		if (v=="failed"):
-			img=Image.open(f"./assets/textures/items/none.png")
-			img.save(f"./assets/textures/items/{k}")
+			print("Failed")
 			continue
 		img_data=SESSION.get(f"{SCRIPT_URL}?get_type=drive&_id={v}").content
 		img=Image.open(BytesIO(img_data)).convert("RGBA")
@@ -113,3 +109,4 @@ def sync_building_assets():
 
 # sync_item_registers()
 # sync_item_assets()
+sync_building_assets()

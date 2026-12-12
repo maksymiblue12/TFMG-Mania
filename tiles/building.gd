@@ -8,6 +8,7 @@ var scene:PackedScene
 var components:PackedStringArray=PackedStringArray()
 
 var preview_image:Texture2D
+var preview_square:Square
 
 var square:Square
 var dir:GameConstants.DIRECTION=GameConstants.DIRECTION.UP
@@ -68,15 +69,24 @@ func destroy():
 	tween.tween_callback(queue_free)
 	tween.play()
 
-func highlight_preview(sq:Square):
+func set_highlight_square(sq:Square):
+	if (preview_square): stop_preview()
 	if (!sq): return
-	sq.set_image(preview_image,GameConstants.SQUARE_SIZE/2,get_direction())
+	preview_square=sq
+	highlight_preview()
 
-func stop_preview(_sq:Square):
+func highlight_preview():
+	preview_square.set_image(preview_image,GameConstants.SQUARE_SIZE/2,get_direction())
+
+func stop_preview():
+	if (!preview_square): return
+	preview_square.set_image(null,Vector2.ZERO,GameConstants.DIRECTION.UP)
+
+func preview_input(_event:InputEvent):
 	pass
 
-func preview_input(event:InputEvent):
-	pass
+func on_set_current_tile():
+	GameState.ui.set_placement_info("")
 
 func _process(_delta: float) -> void:
 	pass

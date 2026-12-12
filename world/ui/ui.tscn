@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dbl60y6886tlc" path="res://assets/textures/buildings/belt.png" id="1_fmcf5"]
 [ext_resource type="PackedScene" uid="uid://pg1it2cub0j8" path="res://world/ui/tile_picker_option.tscn" id="2_2jtvl"]
 [ext_resource type="Script" uid="uid://w6noslxqssk3" path="res://world/ui/tile_picker_tab_container.gd" id="2_24ijs"]
-[ext_resource type="Shader" uid="uid://bpqxn7w608tnx" path="res://assets/shaders/belt_corner_animation.gdshader" id="6_o2uhh"]
+[ext_resource type="Texture2D" uid="uid://c2843qx5ndyll" path="res://assets/textures/buildings/belt_corner.png" id="5_cdabw"]
 [ext_resource type="Texture2D" uid="uid://c34n1d2q3n1om" path="res://assets/textures/buildings/belt_merger.png" id="7_b41bv"]
 [ext_resource type="Texture2D" uid="uid://ca7awjcbqhc2l" path="res://assets/textures/buildings/belt_launcher_start.png" id="8_3pprp"]
 [ext_resource type="Texture2D" uid="uid://dudgkh1miulas" path="res://assets/textures/buildings/item_black_hole.png" id="9_s1k7j"]
@@ -26,18 +26,6 @@ corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g30op"]
-shader = ExtResource("6_o2uhh")
-shader_parameter/speed = 0.0
-shader_parameter/border_size = 13
-shader_parameter/flip_y = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cdabw"]
-shader = ExtResource("6_o2uhh")
-shader_parameter/speed = 0.0
-shader_parameter/border_size = 13
-shader_parameter/flip_y = true
 
 [sub_resource type="Animation" id="Animation_fmcf5"]
 length = 0.001
@@ -264,21 +252,17 @@ function_to_call_name = ""
 
 [node name="TilePickerOption2" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=550196283 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-texture = ExtResource("1_fmcf5")
+texture = ExtResource("5_cdabw")
 tile = 1
 function_to_call_name = ""
 
-[node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption2" index="0" unique_id=2064562833]
-material = SubResource("ShaderMaterial_g30op")
-
 [node name="TilePickerOption7" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=2121589846 instance=ExtResource("2_2jtvl")]
 layout_mode = 2
-texture = ExtResource("1_fmcf5")
+texture = ExtResource("5_cdabw")
 tile = 1
 function_to_call_name = "flip"
 
 [node name="TextureRect" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption7" index="0" unique_id=2064562833]
-material = SubResource("ShaderMaterial_cdabw")
 flip_h = true
 
 [node name="TilePickerOption3" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer" unique_id=1823678049 instance=ExtResource("2_2jtvl")]
@@ -404,12 +388,23 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 20
 text = ":3"
 
-[node name="BottomBar" type="HBoxContainer" parent="MarginContainer" unique_id=954904856]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=528380871]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=384497656]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.6833334, 1, 1)
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="BottomBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=954904856]
 layout_mode = 2
 size_flags_vertical = 8
 alignment = 1
 
-[node name="Button" type="Button" parent="MarginContainer/BottomBar" unique_id=43422164]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer2/BottomBar" unique_id=43422164]
 layout_mode = 2
 text = "Power Grid"
 
@@ -432,7 +427,6 @@ libraries/ = SubResource("AnimationLibrary_cdabw")
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_left_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button2" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_right_pressed"]
-[connection signal="pressed" from="MarginContainer/BottomBar/Button" to="." method="_change_grid"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/BottomBar/Button" to="." method="_change_grid"]
 
-[editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption2"]
 [editable path="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/Belts/VBoxContainer/TilePickerOption7"]

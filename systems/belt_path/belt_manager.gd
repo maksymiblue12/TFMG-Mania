@@ -2,6 +2,7 @@ class_name BeltManager
 extends Node2D
 
 var BELT_PATH=preload("res://systems/belt_path/belt_path.tscn")
+var BELT_LAUNCHER_PATH=preload("res://systems/belt_path/launcher_path/launcher_path.tscn")
 
 var current_id:int=0
 
@@ -55,7 +56,12 @@ func on_belt_corner_added(belt:BeltCorner):
 		new_belt_path(belt)
 
 func on_belt_launcher_added(belt:BeltLauncher):
-	new_belt_path(belt)
+	var p:BeltPath=BELT_LAUNCHER_PATH.instantiate()
+	add_child(p)
+	belt_paths.append(p)
+	p.add_belt(belt)
+	p._id=current_id
+	current_id+=1
 
 func new_belt_path(belt:BasicBelt):
 	var p:BeltPath=BELT_PATH.instantiate()

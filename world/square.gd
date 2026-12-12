@@ -30,7 +30,7 @@ func create(_grid,x,y,_grid_id):
 	panel.add_theme_stylebox_override("panel",s)
 	stylebox=s
 
-	GameState.rotated_tile_to_place.connect(self.reload_preview)
+	GameState.reload_preview_signal.connect(self.reload_preview)
 
 func get_neighbours():
 	return [
@@ -83,7 +83,7 @@ func set_image(texture:Texture2D,offset:Vector2,texture_rotation:GameConstants.D
 func reload_preview():
 	if (!has_mouse or has_tile): return
 	if (!GameState.get_placable_tile().can_place_at(self)):
-		stop_highlight()
+		stop_highlight(false)
 		return
 	highlight(false)
 
@@ -91,12 +91,14 @@ func highlight(interaction:bool):
 	if (interaction):
 		modulate=Color(1.0, 0.8, 0.8, 1.0)
 	else:
-		GameState.tile_to_place.highlight_preview(self)
+		GameState.tile_to_place.set_highlight_square(self)
 
-func stop_highlight():
+func stop_highlight(from_tile:bool=true):
 	modulate=Color(1,1,1)
-	set_image(null,Vector2.ZERO,GameConstants.DIRECTION.UP)
-	GameState.tile_to_place.stop_preview(self)
+	if (from_tile):
+		GameState.tile_to_place.stop_preview()
+	else:
+		set_image(null,Vector2.ZERO,GameConstants.DIRECTION.UP)
 	stylebox.bg_color=Color(0.0, 0.0, 0.0, 0.0)
 
 func _on_mouse_entered() -> void:

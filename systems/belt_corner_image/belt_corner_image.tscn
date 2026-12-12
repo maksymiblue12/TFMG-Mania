@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b5bgvppewfiep"]
+
+[ext_resource type="Script" uid="uid://unoqolnynyal" path="res://systems/belt_corner_image/belt_corner_image.gd" id="1_6hh1p"]
+[ext_resource type="Shader" uid="uid://bpqxn7w608tnx" path="res://assets/shaders/belt_corner_animation.gdshader" id="2_4kojd"]
+[ext_resource type="Texture2D" uid="uid://dbl60y6886tlc" path="res://assets/textures/buildings/belt.png" id="3_3nstl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v2477"]
+shader = ExtResource("2_4kojd")
+shader_parameter/speed = 0.0
+shader_parameter/border_size = 13
+shader_parameter/flip_y = true
+
+[node name="BeltCornerImage" type="Node2D" unique_id=1338524144]
+visible = false
+script = ExtResource("1_6hh1p")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=505434331]
+transparent_bg = true
+size = Vector2i(100, 100)
+render_target_update_mode = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport" unique_id=1383410340]
+material = SubResource("ShaderMaterial_v2477")
+texture = ExtResource("3_3nstl")
+offset = Vector2(50, 50)

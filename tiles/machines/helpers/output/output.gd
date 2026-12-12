@@ -18,6 +18,7 @@ func on_interact():
 	controller.on_interact()
 
 func on_mouse_enter(enter:bool,interaction:bool):
+	if (!controller): return
 	if (!enter):
 		controller.square.stop_highlight()
 	elif (interaction and enter):

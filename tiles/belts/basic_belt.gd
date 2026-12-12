@@ -19,7 +19,6 @@ func _ready() -> void:
 		toggle_frog(true)
 
 func calculate_animation_speed(item_speed:float):
-	print(item_speed)
 	var anim_speed:float=item_speed/sprite.texture.get_size().y
 	(sprite.material as ShaderMaterial).set_shader_parameter("speed",anim_speed)
 

@@ -5,7 +5,8 @@ extends CanvasLayer
 @onready var tile_preview:TilePreview=$MarginContainer/VBoxContainer/HBoxContainer/TilePreview
 @onready var money_label:Label=$MarginContainer/TopBar/Label
 @onready var transition_anim:AnimationPlayer=$Transition/AnimationPlayer
-@onready var change_grid_button:Button=$MarginContainer/BottomBar/Button
+@onready var change_grid_button:Button=$MarginContainer/VBoxContainer2/BottomBar/Button
+@onready var placement_info_label:Label=$MarginContainer/VBoxContainer2/Label
 
 var tile_picker_open:bool=false
 
@@ -57,3 +58,6 @@ func _change_grid() -> void:
 
 func set_change_grid_button_text(text:String):
 	change_grid_button.text=text
+
+func set_placement_info(text:String):
+	placement_info_label.text=text

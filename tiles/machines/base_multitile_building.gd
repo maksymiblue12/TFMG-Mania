@@ -65,12 +65,13 @@ func _ready() -> void:
 			t.dir=get_direction()
 			sq.set_tile(t)
 
-func highlight_preview(sq:Square):
+func highlight_preview():
 	var pos=rotate_pos(size)*GameConstants.SQUARE_SIZE/2
 	if (get_direction()==GameConstants.DIRECTION.DOWN):
-		pos+=Vector2.ZERO
+		#pos+=Vector2(-1,0)*GameConstants.SQUARE_SIZE
+		pass
 	if (get_direction()==GameConstants.DIRECTION.LEFT):
-		pos+=Vector2(1,0)*GameConstants.SQUARE_SIZE
+		pos+=Vector2(1,0)*GameConstants.SQUARE_SIZE#+Vector2(0,-1)*GameConstants.SQUARE_SIZE
 	if (get_direction()==GameConstants.DIRECTION.UP):
-		pos+=Vector2(1,1)*GameConstants.SQUARE_SIZE
-	sq.set_image(preview_image,pos,dir)
+		pos+=Vector2(1,1)*GameConstants.SQUARE_SIZE#+Vector2(1,0)*GameConstants.SQUARE_SIZE
+	preview_square.set_image(preview_image,pos,dir)

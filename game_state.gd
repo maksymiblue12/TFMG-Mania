@@ -2,6 +2,7 @@ extends Node
 
 signal rotated_tile_to_place
 signal money_changed(new_value:int)
+signal reload_preview_signal
 
 var belt_manager:BeltManager
 var world:World
@@ -26,6 +27,9 @@ func init_state() -> void:
 func sync():
 	update_money(0)
 
+func reload_preview():
+	reload_preview_signal.emit()
+
 func update_money(amount:int):
 	money+=amount
 	money_changed.emit(money)
@@ -35,6 +39,7 @@ func get_placable_tile():
 
 func set_placable_tile(_tile:TileStateManager.TILES):
 	tile_to_place=tile_states.get_tile(_tile).scene.instantiate()
+	tile_to_place.on_set_current_tile()
 	tile=_tile
 
 func can_afford_tile():
@@ -43,6 +48,7 @@ func can_afford_tile():
 
 func set_tool(tool_type:GameConstants.TOOL_TYPE):
 	ui.toggle_tile_picker_screen(tool_type==GameConstants.TOOL_TYPE.place,true)
+	if (tool_type!=tool): ui.set_placement_info("")
 	tool=tool_type
 
 func _input(event: InputEvent) -> void:
@@ -50,5 +56,6 @@ func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("rotate_building")):
 		tile_to_place.rotate_tile()
 		rotated_tile_to_place.emit()
+		reload_preview()
 	easter_eggs._input(event)
 	tile_to_place.preview_input(event)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b11eavpip26cd"]
+
+[ext_resource type="Script" uid="uid://b0mdbxq15a20l" path="res://systems/belt_path/launcher_path/launcher_path.gd" id="1_teaay"]
+
+[node name="LauncherPath" type="Node2D" unique_id=203360630]
+script = ExtResource("1_teaay")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=2134496772]
