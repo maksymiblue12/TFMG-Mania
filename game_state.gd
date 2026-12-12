@@ -2,7 +2,7 @@ extends Node
 
 signal rotated_tile_to_place
 signal money_changed(new_value:int)
-signal reload_preview_signal
+signal reload_preview_signal(force:bool)
 
 var belt_manager:BeltManager
 var world:World
@@ -27,8 +27,8 @@ func init_state() -> void:
 func sync():
 	update_money(0)
 
-func reload_preview():
-	reload_preview_signal.emit()
+func reload_preview(force:bool=false):
+	reload_preview_signal.emit(force)
 
 func update_money(amount:int):
 	money+=amount
@@ -38,6 +38,7 @@ func get_placable_tile():
 	return tile_to_place.get_copy()
 
 func set_placable_tile(_tile:TileStateManager.TILES):
+	reload_preview(true)
 	tile_to_place=tile_states.get_tile(_tile).scene.instantiate()
 	tile_to_place.on_set_current_tile()
 	tile=_tile

@@ -6,7 +6,7 @@ var flipped:bool=false
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/belts/belt_corner/belt_corner.tscn")
-	preview_image=preload("res://assets/textures/buildings/belt.png")
+	preview_image=preload("res://assets/textures/buildings/belt_corner.png")
 	components.append("belt_corner")
 	dir=GameConstants.DIRECTION.RIGHT
 
@@ -59,3 +59,9 @@ func _ready() -> void:
 func copy_to(tile):
 	super.copy_to(tile)
 	tile.flipped=flipped
+
+func highlight_preview():
+	if (flipped):
+		preview_square.set_image(preview_image,GameConstants.SQUARE_SIZE/2,GameConstants.NEXT_DIRECTION[get_direction()],true)
+	else:
+		preview_square.set_image(preview_image,GameConstants.SQUARE_SIZE/2,GameConstants.PREVIOUS_DIRECTION[get_direction()])

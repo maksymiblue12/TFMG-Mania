@@ -75,13 +75,17 @@ func set_tile(_tile:Node2D,reparent_instead:bool=false):
 	else:
 		add_child(tile)
 
-func set_image(texture:Texture2D,offset:Vector2,texture_rotation:GameConstants.DIRECTION):
+func set_image(texture:Texture2D,offset:Vector2,texture_rotation:GameConstants.DIRECTION,flipped_h:bool=false):
 	$Sprite2D.texture=texture
 	$Sprite2D.position=offset
 	$Sprite2D.rotation_degrees=GameConstants.DIRECTION_TO_ROTATION[texture_rotation]
+	$Sprite2D.flip_h=flipped_h
 
-func reload_preview():
-	if (!has_mouse or has_tile): return
+func reload_preview(force:bool):
+	if (force):
+		stop_highlight(false)
+	if (!has_mouse or has_tile):
+		return
 	if (!GameState.get_placable_tile().can_place_at(self)):
 		stop_highlight(false)
 		return
@@ -109,7 +113,7 @@ func _on_mouse_entered() -> void:
 			mouse_enter.emit(true,true)
 			highlight(true)
 	else:
-		if (!GameState.get_placable_tile().can_place_at(self)): return
+		if (!GameState.get_placable_tile().can_place_at(self) or has_tile): return
 		mouse_enter.emit(true,false)
 		highlight(false)
 
@@ -117,4 +121,4 @@ func _on_mouse_exited() -> void:
 	if (!has_mouse): return
 	has_mouse=false
 	mouse_enter.emit(false,false)
-	stop_highlight()
+	stop_highlight(false)

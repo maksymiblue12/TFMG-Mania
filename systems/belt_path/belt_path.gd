@@ -46,6 +46,9 @@ func add_belt(belt:BasicBelt):
 	if (!segments.is_empty()):
 		segments[-1].disable_ejector()
 		belt.disable_acceptor()
+	else:
+		belt.ejector_active=true
+		belt.acceptor_active=true
 	segments.append(belt)
 	belt.start_curve_index=curve.point_count
 	belt.calculate_animation_speed(get_speed())

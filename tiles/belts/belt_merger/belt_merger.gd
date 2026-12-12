@@ -41,7 +41,7 @@ func next_direction():
 	while (!avaiable_dirs[current_dir]):
 		current_dir=GameConstants.NEXT_DIRECTION[current_dir]
 
-func _process(_delta: float) -> void:
-	super._process(_delta)
+func _process(delta: float) -> void:
+	super._process(delta)
 	if (has_accepted_item()):
 		on_item_accepted()

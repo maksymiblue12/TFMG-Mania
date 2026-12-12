@@ -75,8 +75,8 @@ func copy_to(tile):
 	tile.accepted_item=accepted_item
 	tile.acceptor_active=acceptor_active
 
-func _process(_delta: float) -> void:
-	super._process(_delta)
+func _process(delta: float) -> void:
+	super._process(delta)
 	if (!ejector_active or item_to_eject==GameConstants.ITEM_TYPE.NONE): return
 	var d=get_ejector_direction()
 	if (!ejector_active): return
