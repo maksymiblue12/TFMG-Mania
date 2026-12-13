@@ -1,7 +1,8 @@
 class_name BeltPath
 extends Node2D
 
-var BELT_ITEM=preload("res://systems/belt_path/belt_item.tscn")
+#region Variables
+const BELT_ITEM=preload("res://systems/belt_path/belt_item.tscn")
 
 var _id:int
 
@@ -20,26 +21,27 @@ var speed_modifier:float=1.0
 var item_spacing:float=30.0
 
 var isolated:bool=false
+#endregion
 
-func _ready() -> void:
-	curve=Curve2D.new()
-	line=Line2D.new()
-	add_child(line)
-	if (SHOW_LINE):
-		line.default_color=Color(0.017, 1.0, 0.0, 1.0)
-	else:
-		line.default_color=Color(0,0,0,0)
-	line.z_index=10
-	line.points=curve.get_baked_points()
-
+#region Helpers
 func get_speed():
 	return speed*speed_modifier
+
+func set_speed(new_speed:float):
+	speed=new_speed
+	for s in segments:
+		s.calculate_animation_speed(get_speed())
 
 func get_distance_to_last():
 	if (items.is_empty()):
 		return length
 	return items[-1].offset
 
+func update_debug_line():
+	line.points=curve.get_baked_points()
+#endregion
+
+#region BeltAddition
 func add_belt(belt:BasicBelt):
 	if (isolated): return false
 	belt.belt_path=self
@@ -56,8 +58,7 @@ func add_belt(belt:BasicBelt):
 		curve.add_point(i)
 	belt.end_curve_index=curve.point_count-1
 	length=curve.get_baked_length()
-
-	line.points=curve.get_baked_points()
+	update_debug_line()
 	return true
 
 func add_belt_before(belt:BasicBelt):
@@ -83,22 +84,11 @@ func add_belt_before(belt:BasicBelt):
 	var l_diff=length-old_l
 	for i in items:
 		i.offset+=l_diff
-
-	line.points=curve.get_baked_points()
+	update_debug_line()
 	return true
+#endregion
 
-func merge(other:BeltPath):
-	if (other._id==_id or other.isolated): return
-	for s in other.segments:
-		add_belt(s)
-	for i in other.items:
-		i.reparent(self)
-		i.offset+=length
-	items=other.items+items
-	GameState.belt_manager.remove_path(other)
-
-	line.points=curve.get_baked_points()
-
+#region BeltRemoval
 func remove_from_front(belt:BasicBelt):
 	segments.pop_back()
 	var mx_offset=curve.get_closest_offset(curve.get_point_position(belt.start_curve_index))
@@ -114,8 +104,7 @@ func remove_from_front(belt:BasicBelt):
 	for i in range(belt.end_curve_index-belt.start_curve_index+1):
 		curve.remove_point(belt.end_curve_index-i)
 	length=curve.get_baked_length()
-
-	line.points=curve.get_baked_points()
+	update_debug_line()
 
 func remove_from_back(belt:BasicBelt):
 	segments.pop_front()
@@ -137,8 +126,20 @@ func remove_from_back(belt:BasicBelt):
 		s.start_curve_index-=belt.end_curve_index+1
 		s.end_curve_index-=belt.end_curve_index+1
 	length=curve.get_baked_length()
+	update_debug_line()
+#endregion
 
-	line.points=curve.get_baked_points()
+#region BeltConnection
+func merge(other:BeltPath):
+	if (other._id==_id or other.isolated): return
+	for s in other.segments:
+		add_belt(s)
+	for i in other.items:
+		i.reparent(self)
+		i.offset+=length
+	items=other.items+items
+	GameState.belt_manager.remove_path(other)
+	update_debug_line()
 
 func split(belt:BasicBelt):
 	var i=segments.find(belt)
@@ -174,6 +175,17 @@ func split(belt:BasicBelt):
 	for j in range(1,back.size()):
 		back_path.add_belt(back[j])
 	GameState.belt_manager.remove_path(self)
+#endregion
+
+#region ItemManagement
+func try_add_item(item_type:GameConstants.ITEM_TYPE):
+	if (can_add_item()):
+		add_item(item_type)
+		return true
+	return false
+
+func can_add_item():
+	return get_distance_to_last()>=item_spacing or items.is_empty()
 
 func add_item(item_type:GameConstants.ITEM_TYPE):
 	var item:BeltItem=BELT_ITEM.instantiate()
@@ -181,32 +193,18 @@ func add_item(item_type:GameConstants.ITEM_TYPE):
 	item.create(item_type)
 	items.append(item)
 
-func can_add_item():
-	return get_distance_to_last()>=item_spacing or items.is_empty()
-
-func try_add_item(item_type:GameConstants.ITEM_TYPE):
-	if (can_add_item()):
-		add_item(item_type)
-		return true
-	return false
-
 func on_ejected_item():
 	var it=items.pop_front()
 	it.queue_free()
 	wants_to_push=false
 
-func set_speed(new_speed:float):
-	speed=new_speed
-	for s in segments:
-		s.calculate_animation_speed(get_speed())
-
-func _process(delta: float) -> void:
+func move_items(delta:float):
 	if (items.is_empty()): return
 
 	var move=get_speed()*delta
 	for i in range(items.size()):
 		var item=items[i]
-		var max_offset
+		var max_offset:float
 
 		if (i==0):
 			max_offset=length
@@ -221,3 +219,20 @@ func _process(delta: float) -> void:
 	wants_to_push=floor(length-items[0].offset)<=1
 	if (wants_to_push):
 		segments[-1].try_set_ejector_item(items[0].item_type)
+#endregion
+
+#region Lifecycle
+func _ready() -> void:
+	curve=Curve2D.new()
+	line=Line2D.new()
+	add_child(line)
+	if (SHOW_LINE):
+		line.default_color=Color(0.017, 1.0, 0.0, 1.0)
+	else:
+		line.default_color=Color(0,0,0,0)
+	line.z_index=10
+	update_debug_line()
+
+func _process(delta: float) -> void:
+	move_items(delta)
+#endregion

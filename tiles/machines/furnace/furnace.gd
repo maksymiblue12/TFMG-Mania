@@ -1,9 +1,10 @@
 class_name Furnace
 extends BaseMultiTileBuilding
 
+#region Variables
 @onready var timer=$Timer
 
-var SCREEN=preload("res://tiles/machines/furnace/furnace_screen.tscn")
+const SCREEN=preload("res://tiles/machines/furnace/furnace_screen.tscn")
 
 var item_count:int
 var input_items:Dictionary={}
@@ -12,20 +13,9 @@ var output_items:Dictionary={}
 var selected_recipe:Dictionary={}
 
 var processing_recipe:bool=false
+#endregion
 
-func _init() -> void:
-	super._init()
-	scene=preload("res://tiles/machines/furnace/furnace.tscn")
-	preview_image=preload("res://assets/textures/buildings/furnace.png")
-	size=Vector2(3,2)
-	special_tiles={
-		"input":{"position":Vector2(0,0),"type":"input"},
-		"fuel":{"position":Vector2(0,1),"type":"input"},
-		"output":{"position":Vector2(2,1),"type":"output"},
-	}
-	controller_position=Vector2(1,0)
-	set_recipe(GameState.recipe_manager.get_recipes("furnace")[0])
-
+#region Helpers
 func get_direction():
 	return GameConstants.NEXT_DIRECTION[dir]
 
@@ -33,7 +23,9 @@ func get_recipe_names()->Array:
 	var out=GameState.recipe_manager.get_recipes("furnace").map(func (a):return a["name"])
 	out.sort()
 	return out
+#endregion
 
+#region Actions
 func on_interact():
 	var s=SCREEN.instantiate()
 	s.load_data(selected_recipe,self,timer,get_recipe_names(),self.on_close_screen)
@@ -41,7 +33,9 @@ func on_interact():
 
 func on_close_screen():
 	GameState.ui.hide_screen()
+#endregion
 
+#region ItemManagement
 func add_input_item(item_type):
 	if (item_type not in input_items):
 		input_items[item_type]=0
@@ -62,7 +56,9 @@ func can_accept_item(tile_name:String,item_type:GameConstants.ITEM_TYPE,_from_di
 func get_output_item_amount(output_item_type:GameConstants.ITEM_TYPE):
 	if (!output_items.has(output_item_type)): return 0
 	return output_items[output_item_type]+int(special_tile_lookup["output"].item_to_eject==output_item_type)
+#endregion
 
+#region RecipeManagement
 func check_recipe():
 	if (selected_recipe.is_empty() or processing_recipe): return
 	var i=selected_recipe["input"]
@@ -72,15 +68,34 @@ func check_recipe():
 		input_items[f]-=1
 		start_recipe()
 
-func start_recipe():
-	timer.start(selected_recipe["time"])
-	processing_recipe=true
-
 func set_recipe(recipe:Dictionary):
 	selected_recipe=recipe.duplicate()
 	selected_recipe["input"]=GameState.recipe_manager.format_item(recipe["input"])
 	selected_recipe["fuel"]=GameState.recipe_manager.format_item(recipe["fuel"])
 	selected_recipe["output"]=GameState.recipe_manager.format_item(recipe["output"])
+
+func start_recipe():
+	timer.start(selected_recipe["time"])
+	processing_recipe=true
+
+func _on_timer_timeout() -> void:
+	processing_recipe=false
+	add_output_item(selected_recipe["output"])
+#endregion
+
+#region Lifecycle
+func _init() -> void:
+	super._init()
+	scene=preload("res://tiles/machines/furnace/furnace.tscn")
+	preview_image=preload("res://assets/textures/buildings/furnace.png")
+	size=Vector2(3,2)
+	special_tiles={
+		"input":{"position":Vector2(0,0),"type":"input"},
+		"fuel":{"position":Vector2(0,1),"type":"input"},
+		"output":{"position":Vector2(2,1),"type":"output"},
+	}
+	controller_position=Vector2(1,0)
+	set_recipe(GameState.recipe_manager.get_recipes("furnace")[0])
 
 func _process(_delta: float) -> void:
 	super._process(_delta)
@@ -97,7 +112,4 @@ func _process(_delta: float) -> void:
 			output_items[output_item]-=1
 			if (output_items[output_item]==0):
 				output_item=GameConstants.ITEM_TYPE.NONE
-
-func _on_timer_timeout() -> void:
-	processing_recipe=false
-	add_output_item(selected_recipe["output"])
+#endregion

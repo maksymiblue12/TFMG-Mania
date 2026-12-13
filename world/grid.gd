@@ -1,14 +1,20 @@
 class_name Grid
 extends Node2D
 
-var SQUARE=preload("res://world/square.tscn")
+const SQUARE=preload("res://world/square.tscn")
 
 var grid_id=1
 var grids:Dictionary={}
 
-func _ready() -> void:
-	create_grid(Vector2.ZERO,10,10)
+#region Helpers
+func get_square(_id,x,y):
+	return grids[_id][Vector2i(x,y)]
 
+func get_square_or_null(_id,x,y):
+	return grids[_id].get(Vector2i(x,y))
+#endregion
+
+#region Creation
 func create_grid(start:Vector2,width:int,height:int):
 	grids[grid_id]={"size":Vector2(width,height),"bounds":Rect2(start,Vector2(width,height)*GameConstants.SQUARE_SIZE),"selected":Vector2i.ZERO}
 	grids[grid_id]["center"]=grids[grid_id]["bounds"].get_center()
@@ -23,12 +29,11 @@ func create_square(start,x,y,_id):
 	s.create(self,x,y,_id)
 	s.global_position=start+Vector2(x,y)*GameConstants.SQUARE_SIZE
 	grids[_id][Vector2i(x,y)]=s
+#endregion
 
-func get_square(_id,x,y):
-	return grids[_id][Vector2i(x,y)]
-
-func get_square_or_null(_id,x,y):
-	return grids[_id].get(Vector2i(x,y))
+#region Lifecycle
+func _ready() -> void:
+	create_grid(Vector2.ZERO,10,10)
 
 func _input(event: InputEvent) -> void:
 	if (!visible): return
@@ -44,3 +49,4 @@ func _input(event: InputEvent) -> void:
 				v[v["selected"]]._on_mouse_exited()
 			v[pos]._on_mouse_entered()
 			v["selected"]=pos
+#endregion

@@ -7,13 +7,7 @@ var controller_position:Vector2=Vector2(0,0)
 
 var special_tile_lookup:Dictionary={}
 
-func _init() -> void:
-	super._init()
-	components.append("multitile")
-
-func can_accept_item(_tile_name:String,_item_type:GameConstants.ITEM_TYPE,_from_dir:GameConstants.DIRECTION):
-	return true
-
+#region Helpers
 func rotate_pos(pos:Vector2):
 	if (get_direction()==GameConstants.DIRECTION.RIGHT): return pos
 	if (get_direction()==GameConstants.DIRECTION.LEFT): return pos*Vector2(-1,1)
@@ -28,6 +22,30 @@ func can_place_at(sq:Square):
 			if (!sq2): return false
 			if (sq2.has_tile): return false
 	return true
+#endregion
+
+#region ItemManagement
+func can_accept_item(_tile_name:String,_item_type:GameConstants.ITEM_TYPE,_from_dir:GameConstants.DIRECTION):
+	return true
+#endregion
+
+#region Highlighting
+func highlight_preview():
+	var pos=rotate_pos(size)*GameConstants.SQUARE_SIZE/2
+	if (get_direction()==GameConstants.DIRECTION.DOWN):
+		#pos+=Vector2(-1,0)*GameConstants.SQUARE_SIZE
+		pass
+	if (get_direction()==GameConstants.DIRECTION.LEFT):
+		pos+=Vector2(1,0)*GameConstants.SQUARE_SIZE#+Vector2(0,-1)*GameConstants.SQUARE_SIZE
+	if (get_direction()==GameConstants.DIRECTION.UP):
+		pos+=Vector2(1,1)*GameConstants.SQUARE_SIZE#+Vector2(1,0)*GameConstants.SQUARE_SIZE
+	preview_square.set_image(preview_image,pos,dir)
+#endregion
+
+#region Lifecycle
+func _init() -> void:
+	super._init()
+	components.append("multitile")
 
 func _ready() -> void:
 	super._ready()
@@ -64,14 +82,4 @@ func _ready() -> void:
 			t.controller=self
 			t.dir=get_direction()
 			sq.set_tile(t)
-
-func highlight_preview():
-	var pos=rotate_pos(size)*GameConstants.SQUARE_SIZE/2
-	if (get_direction()==GameConstants.DIRECTION.DOWN):
-		#pos+=Vector2(-1,0)*GameConstants.SQUARE_SIZE
-		pass
-	if (get_direction()==GameConstants.DIRECTION.LEFT):
-		pos+=Vector2(1,0)*GameConstants.SQUARE_SIZE#+Vector2(0,-1)*GameConstants.SQUARE_SIZE
-	if (get_direction()==GameConstants.DIRECTION.UP):
-		pos+=Vector2(1,1)*GameConstants.SQUARE_SIZE#+Vector2(1,0)*GameConstants.SQUARE_SIZE
-	preview_square.set_image(preview_image,pos,dir)
+#endregion

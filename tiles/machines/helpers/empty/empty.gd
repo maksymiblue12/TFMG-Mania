@@ -3,6 +3,19 @@ extends BaseBuilding
 
 var controller:BaseMultiTileBuilding
 
+#region Actions
+func on_interact():
+	controller.on_interact()
+
+func on_mouse_enter(enter:bool,interaction:bool):
+	if (!controller): return
+	if (!enter):
+		controller.square.stop_highlight()
+	elif (interaction and enter):
+		controller.square.highlight(true)
+#endregion
+
+#region Lifecycle
 func _init() -> void:
 	super._init()
 	scene=preload("res://tiles/machines/helpers/empty/empty.tscn")
@@ -13,13 +26,4 @@ func _init() -> void:
 func _ready() -> void:
 	super._ready()
 	square.mouse_enter.connect(self.on_mouse_enter)
-
-func on_interact():
-	controller.on_interact()
-
-func on_mouse_enter(enter:bool,interaction:bool):
-	if (!controller): return
-	if (!enter):
-		controller.square.stop_highlight()
-	elif (interaction and enter):
-		controller.square.highlight(true)
+#endregion

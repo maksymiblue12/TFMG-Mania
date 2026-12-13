@@ -1,6 +1,7 @@
 class_name FurnaceScreen
 extends Control
 
+#region Variables
 @onready var recipes:OptionButton=$CenterContainer/Panel/MarginContainer/VBoxContainer/OptionButton
 @onready var item:TextureRect=$CenterContainer/Panel/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/Item
 @onready var item_amount:Label=$CenterContainer/Panel/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/Item/Label
@@ -22,6 +23,7 @@ var end_function:Callable
 
 var timer_stop_delay:float=250
 var timer_stop_time:float=-1
+#endregion
 
 func load_data(recipe:Dictionary,_furnace:Furnace,_timer:Timer,_recipe_names:Array,_end_function:Callable):
 	recipe_names=_recipe_names

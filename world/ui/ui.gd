@@ -16,7 +16,7 @@ var transition_callback:Callable
 func _ready() -> void:
 	GameState.ui=self
 	GameState.money_changed.connect(self.on_money_changed)
-	GameState.sync()
+	GameState.sync_money()
 
 func on_money_changed(new_value:int):
 	money_label.text=str(new_value)+"$"

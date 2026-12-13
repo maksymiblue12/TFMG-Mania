@@ -32,11 +32,11 @@ def sync_item_registers():
 		for i in range(len(lines)):
 			if (lines[i].strip().startswith("enum ITEM_TYPE")):
 				enum=i
-			if (lines[i].strip().startswith("func _init()")):
+			if (lines[i].strip().startswith("func register_items()")):
 				start=i
 
 		if (start==-1):
-			print("\nCould not find '_init()' function in game_constants.gd!")
+			print("\nCould not find 'register_items()' function in game_constants.gd!")
 			return
 		elif (enum==-1):
 			print("\nCould not find 'ITEM_TYPE' enum in game_constants.gd!")

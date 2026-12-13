@@ -9,8 +9,10 @@ func _init() -> void:
 		load_category(path.path_join(subf),subf)
 
 func load_recipe_file(text:String):
-	# TODO: check if exists and check for errors
-	return JSON.parse_string(text)
+	var res=JSON.parse_string(text)
+	if (!res):
+		return {}
+	return res
 
 func load_category(path:String,category:String):
 	recipes[category]=[]

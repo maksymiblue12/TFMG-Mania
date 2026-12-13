@@ -17,8 +17,8 @@ func load_data(_item_type_1,_item_type_2,_item_type_3,_end_function:Callable):
 	end_function=_end_function
 
 func _ready() -> void:
-	for k in BeltSplitter.ITEM_TYPE_TO_ID:
-		var v=BeltSplitter.ITEM_TYPE_TO_ID[k]
+	for k in GameConstants.ITEM_TYPE_WITH_ANY_TO_ID:
+		var v=GameConstants.ITEM_TYPE_WITH_ANY_TO_ID[k]
 		item_option_1.add_item(k,v)
 		item_option_2.add_item(k,v)
 		item_option_3.add_item(k,v)
@@ -28,9 +28,9 @@ func _ready() -> void:
 	item_option_1.get_parent().get_parent().queue_sort()
 	item_option_1.get_parent().get_parent().get_parent().queue_sort()
 	item_option_1.get_parent().get_parent().get_parent().get_parent().update_minimum_size()
-	item_option_1.select(BeltSplitter.ITEM_TYPE_TO_ID[item_type_1])
-	item_option_2.select(BeltSplitter.ITEM_TYPE_TO_ID[item_type_2])
-	item_option_3.select(BeltSplitter.ITEM_TYPE_TO_ID[item_type_3])
+	item_option_1.select(GameConstants.ITEM_TYPE_WITH_ANY_TO_ID[item_type_1])
+	item_option_2.select(GameConstants.ITEM_TYPE_WITH_ANY_TO_ID[item_type_2])
+	item_option_3.select(GameConstants.ITEM_TYPE_WITH_ANY_TO_ID[item_type_3])
 
 func _on_button_pressed() -> void:
-	end_function.call(BeltSplitter.ITEM_TYPE_TO_ID.find_key(item_option_1.selected),BeltSplitter.ITEM_TYPE_TO_ID.find_key(item_option_2.selected),BeltSplitter.ITEM_TYPE_TO_ID.find_key(item_option_3.selected))
+	end_function.call(GameConstants.ITEM_TYPE_WITH_ANY_TO_ID.find_key(item_option_1.selected),GameConstants.ITEM_TYPE_WITH_ANY_TO_ID.find_key(item_option_2.selected),GameConstants.ITEM_TYPE_WITH_ANY_TO_ID.find_key(item_option_3.selected))

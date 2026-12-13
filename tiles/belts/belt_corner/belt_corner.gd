@@ -3,13 +3,7 @@ extends BasicBelt
 
 var flipped:bool=false
 
-func _init() -> void:
-	super._init()
-	scene=preload("res://tiles/belts/belt_corner/belt_corner.tscn")
-	preview_image=preload("res://assets/textures/buildings/belt_corner.png")
-	components.append("belt_corner")
-	dir=GameConstants.DIRECTION.RIGHT
-
+#region Helpers
 func flip():
 	flipped=!flipped
 
@@ -48,6 +42,29 @@ func get_points_for_path():
 		ps.append(Vector2(x,y))
 	ps.append(get_direction_side(get_direction()))
 	return ps
+#endregion
+
+#region Copy
+func copy_to(tile):
+	super.copy_to(tile)
+	tile.flipped=flipped
+#endregion
+
+#region Highlighting
+func highlight_preview():
+	if (flipped):
+		preview_square.set_image(preview_image,GameConstants.SQUARE_SIZE/2,GameConstants.NEXT_DIRECTION[get_direction()],true)
+	else:
+		preview_square.set_image(preview_image,GameConstants.SQUARE_SIZE/2,GameConstants.PREVIOUS_DIRECTION[get_direction()])
+#endregion
+
+#region Lifecycle
+func _init() -> void:
+	super._init()
+	scene=preload("res://tiles/belts/belt_corner/belt_corner.tscn")
+	preview_image=preload("res://assets/textures/buildings/belt_corner.png")
+	components.append("belt_corner")
+	dir=GameConstants.DIRECTION.RIGHT
 
 func _ready() -> void:
 	super._ready()
@@ -55,13 +72,4 @@ func _ready() -> void:
 	sprite.flip_v=!flipped
 	block_all_acceptor_directions()
 	blocked_acceptor_directions[get_starting_direction()]=false
-
-func copy_to(tile):
-	super.copy_to(tile)
-	tile.flipped=flipped
-
-func highlight_preview():
-	if (flipped):
-		preview_square.set_image(preview_image,GameConstants.SQUARE_SIZE/2,GameConstants.NEXT_DIRECTION[get_direction()],true)
-	else:
-		preview_square.set_image(preview_image,GameConstants.SQUARE_SIZE/2,GameConstants.PREVIOUS_DIRECTION[get_direction()])
+#endregion

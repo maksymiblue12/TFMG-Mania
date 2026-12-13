@@ -1,9 +1,13 @@
 extends Node
 
+#region Variables
+
+# signals
 signal rotated_tile_to_place
 signal money_changed(new_value:int)
 signal reload_preview_signal(force:bool)
 
+# systems
 var belt_manager:BeltManager
 var world:World
 var ui:UI
@@ -11,29 +15,36 @@ var recipe_manager:RecipeManager=RecipeManager.new()
 var tile_states:TileStateManager=TileStateManager.new()
 var easter_eggs:EasterEggs=EasterEggs.new()
 
+# world data
 var tile:TileStateManager.TILES
 var tile_to_place:Building
 var tool:GameConstants.TOOL_TYPE
 
+# ui data
 var showing_screen:bool=false
 var money:int=0
 
+#endregion
 
-
-func init_state() -> void:
-	set_placable_tile(TileStateManager.TILES.belt)
-	set_tool(GameConstants.TOOL_TYPE.place)
-
-func sync():
-	update_money(0)
-
+#region Signal
 func reload_preview(force:bool=false):
 	reload_preview_signal.emit(force)
+#endregion
+
+#region Money
+func sync_money():
+	update_money(0)
 
 func update_money(amount:int):
 	money+=amount
 	money_changed.emit(money)
 
+func can_afford_tile():
+	return true
+	#return money>=tile_states.get_tile(tile).cost
+#endregion
+
+#region Tile
 func get_placable_tile():
 	return tile_to_place.get_copy()
 
@@ -42,15 +53,19 @@ func set_placable_tile(_tile:TileStateManager.TILES):
 	tile_to_place=tile_states.get_tile(_tile).scene.instantiate()
 	tile_to_place.on_set_current_tile()
 	tile=_tile
+#endregion
 
-func can_afford_tile():
-	return true
-	#return money>=tile_states.get_tile(tile).cost
-
+#region Tool
 func set_tool(tool_type:GameConstants.TOOL_TYPE):
 	ui.toggle_tile_picker_screen(tool_type==GameConstants.TOOL_TYPE.place,true)
 	if (tool_type!=tool): ui.set_placement_info("")
 	tool=tool_type
+#endregion
+
+#region Lifecycle
+func init_state() -> void:
+	set_placable_tile(TileStateManager.TILES.belt)
+	set_tool(GameConstants.TOOL_TYPE.place)
 
 func _input(event: InputEvent) -> void:
 	if (showing_screen): return
@@ -60,3 +75,4 @@ func _input(event: InputEvent) -> void:
 		reload_preview()
 	easter_eggs._input(event)
 	tile_to_place.preview_input(event)
+#endregion
