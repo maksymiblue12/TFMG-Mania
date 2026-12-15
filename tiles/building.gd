@@ -5,7 +5,6 @@ extends Node2D
 @onready var sprite:Sprite2D=$CanvasGroup/Sprite2D
 @onready var canvas_group:CanvasGroup=$CanvasGroup
 
-var scene:PackedScene
 var components:PackedStringArray=PackedStringArray()
 
 var preview_image:Texture2D
@@ -17,6 +16,14 @@ var rotatable:bool=true
 
 var animate_placement:bool=true
 var just_placed:bool=true
+#endregion
+
+#region Static
+static func get_scene():
+	assert(false,"not implemented")
+
+static func get_tile_picker_image():
+	assert(false,"not implemented")
 #endregion
 
 #region Helpers
@@ -43,7 +50,7 @@ func copy_to(tile):
 	tile.dir=dir
 
 func get_copy():
-	var b=scene.instantiate()
+	var b=get_scene().instantiate()
 	copy_to(b)
 	return b
 #endregion

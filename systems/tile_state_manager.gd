@@ -1,46 +1,45 @@
 class_name TileStateManager
 extends Node2D
 
-enum TILES {belt,belt_corner,belt_merger,belt_splitter,belt_launcher,item_black_hole,furnace,sewage_port,item_creator}
+var tiles={}
+var domains={}
 
-var states={
-	TILES.belt:{
-		"scene":preload("res://tiles/belts/belt/belt.tscn"),
-		"cost":10
-	},
-	TILES.belt_corner:{
-		"scene":preload("res://tiles/belts/belt_corner/belt_corner.tscn"),
-		"cost":10
-	},
-	TILES.belt_merger:{
-		"scene":preload("res://tiles/belts/belt_merger/belt_merger.tscn"),
-		"cost":10
-	},
-	TILES.belt_splitter:{
-		"scene":preload("res://tiles/belts/belt_splitter/belt_splitter.tscn"),
-		"cost":10
-	},
-	TILES.belt_launcher:{
-		"scene":preload("res://tiles/belts/belt_launcher/belt_launcher.tscn"),
-		"cost":10
-	},
-	TILES.item_black_hole:{
-		"scene":preload("res://tiles/item_black_hole/item_black_hole.tscn"),
-		"cost":10
-	},
-	TILES.furnace:{
-		"scene":preload("res://tiles/machines/furnace/furnace.tscn"),
-		"cost":10
-	},
-	TILES.sewage_port:{
-		"scene":preload("res://tiles/sewage_port/sewage_port.tscn"),
-		"cost":10
-	},
-	TILES.item_creator:{
-		"scene":preload("res://tiles/debug/item_creator/item_creator.tscn"),
-		"cost":10
-	}
-}
+func get_tile(tile:StringName):
+	return tiles[tile]
 
-func get_tile(tile:TILES):
-	return states[tile]
+func get_domain(domain_name:StringName):
+	return domains[domain_name]
+
+func register_tile(tile_name:StringName,scene:GDScript,cost:int,extra_data:Dictionary={}):
+	tiles[tile_name]={"scene":scene.get_scene(),"cost":cost,"tile_picker_image":scene.get_tile_picker_image(),"extra":extra_data}
+
+func register_group(domain_name:StringName,group_name:StringName,tile_list:Array[StringName]):
+	if (domain_name not in domains):
+		domains[domain_name]=[]
+	domains[domain_name].append({"name":group_name,"tiles":tile_list})
+
+func register_tiles():
+	# Belts
+	register_tile(&"belt",Belt,10)
+	register_tile(&"belt_corner",BeltCorner,10)
+	register_tile(&"belt_corner_left",BeltCorner,10,{"tile_picker":{"function":"flip","flip_h":true}})
+	register_tile(&"belt_merger",BeltMerger,10)
+	register_tile(&"belt_splitter",BeltSplitter,10)
+	register_tile(&"belt_launcher",BeltLauncher,10)
+
+	# Buildings
+	register_tile(&"item_black_hole",ItemBlackHole,10)
+	register_tile(&"item_creator",ItemCreator,10)
+	register_tile(&"sewage_port",SewagePort,10)
+
+	# Machines
+	register_tile(&"furnace",Furnace,10)
+
+func register_tile_groups():
+	register_group(&"Main",&"Belts",[&"belt",&"belt_corner",&"belt_corner_left",&"belt_merger",&"belt_splitter",&"belt_launcher"])
+	register_group(&"Main",&"Buildings",[&"item_black_hole",&"item_creator",&"sewage_port"])
+	register_group(&"Main",&"Machines",[&"furnace"])
+
+func _init() -> void:
+	register_tiles()
+	register_tile_groups()

@@ -2,7 +2,7 @@ class_name TilePickerOption
 extends VBoxContainer
 
 @export var texture:Texture2D
-@export var tile:TileStateManager.TILES
+@export var tile:StringName
 @export var function_to_call_name:String=""
 
 @onready var sprite:TextureRect=$TextureRect
@@ -13,7 +13,6 @@ var cost:int
 
 func _ready() -> void:
 	sprite.texture=texture
-	cost=GameState.tile_states.get_tile(tile).cost
 	label.text=str(cost)+"$"
 	GameState.money_changed.connect(self.on_money_changed)
 

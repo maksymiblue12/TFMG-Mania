@@ -1,6 +1,14 @@
 class_name Belt
 extends BasicBelt
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/belts/belt/belt.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/items/belt.png")
+#endregion
+
 #region Helpers
 func get_points_for_path():
 	return [get_direction_side(GameConstants.OPPOSITE_DIRECTION[dir]),get_center(),get_direction_side(dir)]
@@ -9,7 +17,6 @@ func get_points_for_path():
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/belts/belt/belt.tscn")
 	preview_image=preload("res://assets/textures/buildings/belt.png")
 	components.append("belt")
 

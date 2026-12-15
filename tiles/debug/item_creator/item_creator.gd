@@ -7,6 +7,14 @@ const SCREEN=preload("res://tiles/debug/item_creator/item_creator_screen.tscn")
 
 var item_type:GameConstants.ITEM_TYPE=GameConstants.ITEM_TYPE.iron
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/debug/item_creator/item_creator.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/item_creator.png")
+#endregion
+
 #region ItemCreation
 func _on_timer_timeout():
 	for i in GameConstants.DIRECTION.values():
@@ -30,7 +38,6 @@ func on_close_screen(new_item_type:GameConstants.ITEM_TYPE,new_frequence:float):
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/debug/item_creator/item_creator.tscn")
 	preview_image=preload("res://assets/textures/buildings/item_creator.png")
 	components.append("debug")
 	components.append("item_creator")

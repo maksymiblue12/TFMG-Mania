@@ -4,6 +4,14 @@ extends ItemEjector
 var controller:BaseMultiTileBuilding
 var special_name:String
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/machines/helpers/output/output.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/frog.png")
+#endregion
+
 #region Actions
 func on_interact():
 	controller.on_interact()
@@ -19,7 +27,6 @@ func on_mouse_enter(enter:bool,interaction:bool):
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/machines/helpers/output/output.tscn")
 	components.append("multitile_part")
 	animate_placement=false
 

@@ -4,6 +4,14 @@ extends ItemInterface
 var avaiable_dirs:Array[bool]=[false,false,false,false]
 var current_dir:GameConstants.DIRECTION=dir
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/belts/belt_merger/belt_merger.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/belt_merger.png")
+#endregion
+
 #region Helpers
 func wants_to_push(from_dir:GameConstants.DIRECTION):
 	var t=square.get_direction_neighbours()[from_dir]
@@ -40,7 +48,6 @@ func next_direction():
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/belts/belt_merger/belt_merger.tscn")
 	preview_image=preload("res://assets/textures/buildings/belt_merger.png")
 	components.append("belt_merger")
 

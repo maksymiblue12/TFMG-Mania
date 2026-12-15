@@ -3,6 +3,14 @@ extends BaseBuilding
 
 var controller:BaseMultiTileBuilding
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/machines/helpers/empty/empty.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/frog.png")
+#endregion
+
 #region Actions
 func on_interact():
 	controller.on_interact()
@@ -18,7 +26,6 @@ func on_mouse_enter(enter:bool,interaction:bool):
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/machines/helpers/empty/empty.tscn")
 	components.append("multitile_part")
 	components.append("empty")
 	animate_placement=false

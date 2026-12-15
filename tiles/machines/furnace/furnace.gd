@@ -15,6 +15,14 @@ var selected_recipe:Dictionary={}
 var processing_recipe:bool=false
 #endregion
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/machines/furnace/furnace.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/frog.png")
+#endregion
+
 #region Helpers
 func get_direction():
 	return GameConstants.NEXT_DIRECTION[dir]
@@ -86,7 +94,6 @@ func _on_timer_timeout() -> void:
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/machines/furnace/furnace.tscn")
 	preview_image=preload("res://assets/textures/buildings/furnace.png")
 	size=Vector2(3,2)
 	special_tiles={

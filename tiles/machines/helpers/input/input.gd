@@ -4,6 +4,14 @@ extends ItemAcceptor
 var controller:BaseMultiTileBuilding
 var special_name:String
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/machines/helpers/input/input.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/frog.png")
+#endregion
+
 #region ItemManagement
 func can_accept_item(item_type:GameConstants.ITEM_TYPE,from_dir:GameConstants.DIRECTION):
 	return controller.can_accept_item(special_name,item_type,from_dir)
@@ -24,7 +32,6 @@ func on_mouse_enter(enter:bool,interaction:bool):
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/machines/helpers/input/input.tscn")
 	components.append("multitile_part")
 	animate_placement=false
 

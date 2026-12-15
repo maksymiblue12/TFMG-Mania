@@ -16,7 +16,7 @@ var tile_states:TileStateManager=TileStateManager.new()
 var easter_eggs:EasterEggs=EasterEggs.new()
 
 # world data
-var tile:TileStateManager.TILES
+var tile:StringName
 var tile_to_place:Building
 var tool:GameConstants.TOOL_TYPE
 
@@ -48,7 +48,7 @@ func can_afford_tile():
 func get_placable_tile():
 	return tile_to_place.get_copy()
 
-func set_placable_tile(_tile:TileStateManager.TILES):
+func set_placable_tile(_tile:StringName):
 	reload_preview(true)
 	tile_to_place=tile_states.get_tile(_tile).scene.instantiate()
 	tile_to_place.on_set_current_tile()
@@ -64,7 +64,7 @@ func set_tool(tool_type:GameConstants.TOOL_TYPE):
 
 #region Lifecycle
 func init_state() -> void:
-	set_placable_tile(TileStateManager.TILES.belt)
+	set_placable_tile(&"belt")
 	set_tool(GameConstants.TOOL_TYPE.place)
 
 func _input(event: InputEvent) -> void:

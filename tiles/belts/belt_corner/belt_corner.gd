@@ -3,6 +3,14 @@ extends BasicBelt
 
 var flipped:bool=false
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/belts/belt_corner/belt_corner.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/items/belt_corner.png")
+#endregion
+
 #region Helpers
 func flip():
 	flipped=!flipped
@@ -61,7 +69,6 @@ func highlight_preview():
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/belts/belt_corner/belt_corner.tscn")
 	preview_image=preload("res://assets/textures/buildings/belt_corner.png")
 	components.append("belt_corner")
 	dir=GameConstants.DIRECTION.RIGHT

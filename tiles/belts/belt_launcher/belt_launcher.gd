@@ -4,6 +4,14 @@ extends BasicBelt
 var target:BeltLauncherEnd
 var target_square_distance:int=3
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/belts/belt_launcher/belt_launcher.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/belt_launcher_start.png")
+#endregion
+
 #region Helpers
 func can_place_at(sq:Square):
 	var s=sq.get_square_relative(GameConstants.DIRECTION_TO_VECTOR[get_direction()]*target_square_distance*Vector2(1,-1))
@@ -67,7 +75,6 @@ func on_set_current_tile():
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/belts/belt_launcher/belt_launcher.tscn")
 	preview_image=preload("res://assets/textures/buildings/belt_launcher_start.png")
 	components.append("belt_launcher")
 	target=BeltLauncherEnd.new().get_copy()

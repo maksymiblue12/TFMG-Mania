@@ -7,6 +7,14 @@ var avaiable_dirs:Array[bool]=[false,false,false,false]
 var filter_dirs:Array[String]=["any","any","any"]
 var current_dir:GameConstants.DIRECTION=GameConstants.OPPOSITE_DIRECTION[dir]
 
+#region Static
+static func get_scene():
+	return preload("res://tiles/belts/belt_splitter/belt_splitter.tscn")
+
+static func get_tile_picker_image():
+	return preload("res://assets/textures/buildings/belt_splitter.png")
+#endregion
+
 #region Helpers
 func tile_can_accept(from_dir:GameConstants.DIRECTION):
 	var t=square.get_direction_neighbours()[from_dir]
@@ -63,7 +71,6 @@ func on_close_screen(new_item_type_1,new_item_type_2,new_item_type_3):
 #region Lifecycle
 func _init() -> void:
 	super._init()
-	scene=preload("res://tiles/belts/belt_splitter/belt_splitter.tscn")
 	preview_image=preload("res://assets/textures/buildings/belt_splitter.png")
 	components.append("belt_splitter")
 
