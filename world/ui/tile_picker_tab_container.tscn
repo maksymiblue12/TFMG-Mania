@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://djcxhsbhsp588"]
+
+[ext_resource type="Script" uid="uid://w6noslxqssk3" path="res://world/ui/tile_picker_tab_container.gd" id="1_1bhbn"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=638563566]
+theme_override_constants/margin_top = 50
+script = ExtResource("1_1bhbn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=53818142]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+offset_transform_visual_only = false
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1248907413]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "<-"
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=1916383855]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "->"
+
+[connection signal="pressed" from="HBoxContainer/Button" to="." method="_on_button_left_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button2" to="." method="_on_button_right_pressed"]

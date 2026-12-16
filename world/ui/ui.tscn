@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqpnj030v2fwv" path="res://world/ui/ui.gd" id="1_2jtvl"]
 [ext_resource type="Texture2D" uid="uid://dbl60y6886tlc" path="res://assets/textures/buildings/belt.png" id="1_fmcf5"]
-[ext_resource type="Script" uid="uid://w6noslxqssk3" path="res://world/ui/tile_picker_tab_container.gd" id="2_24ijs"]
+[ext_resource type="Script" uid="uid://b61jnhlpy7p12" path="res://world/ui/tile_picker_loader.gd" id="2_o2uhh"]
 [ext_resource type="Script" uid="uid://b6xi34sjwlvs7" path="res://world/ui/current_tile_preview.gd" id="15_cdabw"]
 [ext_resource type="PackedScene" uid="uid://hp0ea4cuejp6" path="res://world/ui/tool_picker_option.tscn" id="18_sjk6q"]
 
@@ -204,29 +204,7 @@ theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer" unique_id=2138844379]
-layout_mode = 2
-theme_override_constants/margin_top = 50
-script = ExtResource("2_24ijs")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" unique_id=1306751574]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -50)
-offset_transform_visual_only = false
-
-[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer" unique_id=1014356778]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-text = "<-"
-
-[node name="Button2" type="Button" parent="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer" unique_id=1603514009]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-text = "->"
+script = ExtResource("2_o2uhh")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/HBoxContainer" unique_id=2035277373]
 libraries/ = SubResource("AnimationLibrary_pmapg")
@@ -328,6 +306,4 @@ polygon = PackedVector2Array(0, 0, 1252, 0, 1152, 648, -100, 648)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=678552386]
 libraries/ = SubResource("AnimationLibrary_cdabw")
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_left_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer/HBoxContainer/Button2" to="MarginContainer/HBoxContainer/Panel/MarginContainer/MarginContainer" method="_on_button_right_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer2/BottomBar/Button" to="." method="_change_grid"]

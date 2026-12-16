@@ -1,5 +1,5 @@
 class_name TilePickerTabContainer
-extends Control
+extends MarginContainer
 
 const OPTION=preload("res://world/ui/tile_picker_option.tscn")
 

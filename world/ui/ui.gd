@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var transition_anim:AnimationPlayer=$Transition/AnimationPlayer
 @onready var change_grid_button:Button=$MarginContainer/VBoxContainer2/BottomBar/Button
 @onready var placement_info_label:Label=$MarginContainer/VBoxContainer2/Label
+@onready var tile_picker_container:TilePickerContainer=$MarginContainer/HBoxContainer/Panel/MarginContainer
 
 var tile_picker_open:bool=false
 
@@ -43,6 +44,9 @@ func on_tile_picker_opened():
 
 func on_tile_picker_closed():
 	tile_picker_open=false
+
+func set_tile_picker_domain(domain:StringName):
+	tile_picker_container.set_active_container(domain)
 
 func start_transition(_callback:Callable):
 	transition_callback=_callback
