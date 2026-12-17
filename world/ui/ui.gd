@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var tile_picker_anim:AnimationPlayer=$MarginContainer/HBoxContainer/AnimationPlayer
 @onready var tile_preview:TilePreview=$MarginContainer/VBoxContainer/HBoxContainer/TilePreview
 @onready var money_label:Label=$MarginContainer/TopBar/Label
+@onready var power_label:Label=$MarginContainer/TopBar/Label2
 @onready var transition_anim:AnimationPlayer=$Transition/AnimationPlayer
 @onready var change_grid_button:Button=$MarginContainer/VBoxContainer2/BottomBar/Button
 @onready var placement_info_label:Label=$MarginContainer/VBoxContainer2/Label
@@ -17,10 +18,14 @@ var transition_callback:Callable
 func _ready() -> void:
 	GameState.ui=self
 	GameState.money_changed.connect(self.on_money_changed)
-	GameState.sync_money()
+	GameState.power_manager.power_changed.connect(self.on_power_changed)
+	GameState.sync_ui()
 
 func on_money_changed(new_value:int):
 	money_label.text=str(new_value)+"$"
+
+func on_power_changed(new_power:int):
+	power_label.text=str(new_power)
 
 func toggle_tile_picker_screen(open:bool,check:bool=false):
 	if (open):

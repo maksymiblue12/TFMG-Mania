@@ -11,6 +11,7 @@ signal reload_preview_signal(force:bool)
 var belt_manager:BeltManager
 var world:World
 var ui:UI
+var power_manager:PowerManager=PowerManager.new()
 var recipe_manager:RecipeManager=RecipeManager.new()
 var tile_states:TileStateManager=TileStateManager.new()
 var easter_eggs:EasterEggs=EasterEggs.new()
@@ -29,12 +30,13 @@ var money:int=0
 #region Signal
 func reload_preview(force:bool=false):
 	reload_preview_signal.emit(force)
+
+func sync_ui():
+	update_money(0)
+	power_manager.sync_power()
 #endregion
 
 #region Money
-func sync_money():
-	update_money(0)
-
 func update_money(amount:int):
 	money+=amount
 	money_changed.emit(money)
