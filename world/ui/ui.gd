@@ -14,6 +14,7 @@ var tile_picker_open:bool=false
 
 var current_screen:Control
 var transition_callback:Callable
+var animation_running:bool=false
 
 func _ready() -> void:
 	GameState.ui=self
@@ -24,8 +25,8 @@ func _ready() -> void:
 func on_money_changed(new_value:int):
 	money_label.text=str(new_value)+"$"
 
-func on_power_changed(new_power:int):
-	power_label.text=str(new_power)
+func on_power_changed(new_power:float,new_stored_power:float):
+	power_label.text=str(new_power)+"|"+str(snappedf(new_stored_power,0.1))
 
 func toggle_tile_picker_screen(open:bool,check:bool=false):
 	if (open):
@@ -56,11 +57,15 @@ func set_tile_picker_domain(domain:StringName):
 func start_transition(_callback:Callable):
 	transition_callback=_callback
 	transition_anim.play("transition_start")
+	animation_running=true
 
 func middle_transition():
 	transition_callback.call()
 	await get_tree().create_timer(0.5).timeout
 	transition_anim.play("transition_end")
+
+func end_transition():
+	animation_running=false
 
 func _change_grid() -> void:
 	start_transition(GameState.world.change_grid)

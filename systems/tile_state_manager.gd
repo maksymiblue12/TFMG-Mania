@@ -35,6 +35,9 @@ func register_tiles():
 	# Machines
 	register_tile(&"furnace",Furnace,10)
 
+	# Generators
+	register_tile(&"coal_generator",CoalGenerator,10)
+
 func register_tile_groups():
 	var belts:Array[StringName]=[&"belt",&"belt_corner",&"belt_corner_left",&"belt_merger",&"belt_splitter",&"belt_launcher"]
 	register_group(&"Main",&"Belts",belts)
@@ -42,7 +45,8 @@ func register_tile_groups():
 	register_group(&"Main",&"Machines",[&"furnace"])
 
 	register_group(&"Power",&"Belts",belts)
-	register_group(&"Power",&"Machines",[&"furnace"])
+	register_group(&"Power",&"Buildings",[&"item_black_hole",&"item_creator"])
+	register_group(&"Power",&"Generators",[&"coal_generator"])
 
 func _init() -> void:
 	register_tiles()

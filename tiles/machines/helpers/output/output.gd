@@ -22,6 +22,10 @@ func on_mouse_enter(enter:bool,interaction:bool):
 		controller.square.stop_highlight()
 	elif (interaction and enter):
 		controller.square.highlight(true)
+
+func destroy():
+	super.destroy()
+	controller.destroy()
 #endregion
 
 #region Lifecycle

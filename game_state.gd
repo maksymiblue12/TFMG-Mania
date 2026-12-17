@@ -77,4 +77,7 @@ func _input(event: InputEvent) -> void:
 		reload_preview()
 	easter_eggs._input(event)
 	tile_to_place.preview_input(event)
+
+func _process(delta: float) -> void:
+	power_manager._process(delta)
 #endregion

@@ -29,3 +29,4 @@ func change_grid():
 		GameState.ui.set_tile_picker_domain(&"Main")
 		current_grid=GRIDS.main
 		$Camera.set_active_grid(main_grid)
+	GameState.set_placable_tile(&"belt")

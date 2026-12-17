@@ -9,6 +9,7 @@ var _id:int
 var curve:Curve2D
 var line:Line2D
 var SHOW_LINE:bool=false
+var grid_connected:bool=false
 
 var segments:Array[BasicBelt]=[]
 
@@ -39,6 +40,11 @@ func get_distance_to_last():
 
 func update_debug_line():
 	line.points=curve.get_baked_points()
+
+func on_visibility_changed():
+	if (segments.is_empty()): return
+	for i in items:
+		i.visible=segments[0].square.grid.visible
 #endregion
 
 #region BeltAddition
@@ -59,6 +65,9 @@ func add_belt(belt:BasicBelt):
 	belt.end_curve_index=curve.point_count-1
 	length=curve.get_baked_length()
 	update_debug_line()
+	if (!grid_connected):
+		belt.square.grid.visibility_changed.connect(self.on_visibility_changed)
+		grid_connected=true
 	return true
 
 func add_belt_before(belt:BasicBelt):
@@ -85,6 +94,9 @@ func add_belt_before(belt:BasicBelt):
 	for i in items:
 		i.offset+=l_diff
 	update_debug_line()
+	if (!grid_connected):
+		belt.square.grid.visibility_changed.connect(self.on_visibility_changed)
+		grid_connected=true
 	return true
 #endregion
 
@@ -190,7 +202,7 @@ func can_add_item():
 func add_item(item_type:GameConstants.ITEM_TYPE):
 	var item:BeltItem=BELT_ITEM.instantiate()
 	add_child(item)
-	item.create(item_type)
+	item.create(item_type,segments[0].square.grid.visible)
 	items.append(item)
 
 func on_ejected_item():

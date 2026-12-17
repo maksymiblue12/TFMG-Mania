@@ -2,7 +2,7 @@ class_name Furnace
 extends BaseMultiTileBuilding
 
 #region Variables
-@onready var timer=$Timer
+@onready var timer:Timer=$Timer
 
 const SCREEN=preload("res://tiles/machines/furnace/furnace_screen.tscn")
 
@@ -31,16 +31,6 @@ func get_recipe_names()->Array:
 	var out=GameState.recipe_manager.get_recipes("furnace").map(func (a):return a["name"])
 	out.sort()
 	return out
-#endregion
-
-#region Actions
-func on_interact():
-	var s=SCREEN.instantiate()
-	s.load_data(selected_recipe,self,timer,get_recipe_names(),self.on_close_screen)
-	GameState.ui.show_screen(s)
-
-func on_close_screen():
-	GameState.ui.hide_screen()
 #endregion
 
 #region ItemManagement
@@ -85,10 +75,29 @@ func set_recipe(recipe:Dictionary):
 func start_recipe():
 	timer.start(selected_recipe["time"])
 	processing_recipe=true
+	GameState.power_manager.start_consumption(self,1.0,self.pause_processing)
+
+func pause_processing(stop:bool):
+	timer.paused=stop
 
 func _on_timer_timeout() -> void:
 	processing_recipe=false
+	GameState.power_manager.stop_consumption(self)
 	add_output_item(selected_recipe["output"])
+#endregion
+
+#region Actions
+func destroy():
+	super.destroy()
+	GameState.power_manager.stop_consumption(self)
+
+func on_interact():
+	var s=SCREEN.instantiate()
+	s.load_data(selected_recipe,self,timer,get_recipe_names(),self.on_close_screen)
+	GameState.ui.show_screen(s)
+
+func on_close_screen():
+	GameState.ui.hide_screen()
 #endregion
 
 #region Lifecycle
@@ -105,6 +114,7 @@ func _init() -> void:
 	set_recipe(GameState.recipe_manager.get_recipes("furnace")[0])
 
 func _process(_delta: float) -> void:
+	if (destroyed): return
 	super._process(_delta)
 	var input:MultiTileInput=special_tile_lookup["input"]
 	var fuel:MultiTileInput=special_tile_lookup["fuel"]

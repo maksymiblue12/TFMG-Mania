@@ -6,6 +6,7 @@ var special_tiles:Dictionary
 var controller_position:Vector2=Vector2(0,0)
 
 var special_tile_lookup:Dictionary={}
+var tiles=[]
 
 #region Helpers
 func rotate_pos(pos:Vector2):
@@ -40,6 +41,13 @@ func highlight_preview():
 	if (get_direction()==GameConstants.DIRECTION.UP):
 		pos+=Vector2(1,1)*GameConstants.SQUARE_SIZE#+Vector2(1,0)*GameConstants.SQUARE_SIZE
 	preview_square.set_image(preview_image,pos,dir)
+#endregion
+
+#region Actions
+func destroy():
+	super.destroy()
+	for b in tiles:
+		if (!b.destroyed): b.destroy()
 #endregion
 
 #region Lifecycle
@@ -81,5 +89,6 @@ func _ready() -> void:
 				t.special_name=dt["name"]
 			t.controller=self
 			t.dir=get_direction()
+			tiles.append(t)
 			sq.set_tile(t)
 #endregion

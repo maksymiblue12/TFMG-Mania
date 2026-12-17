@@ -16,6 +16,7 @@ var rotatable:bool=true
 
 var animate_placement:bool=true
 var just_placed:bool=true
+var destroyed:bool=false
 #endregion
 
 #region Static
@@ -81,6 +82,8 @@ func on_set_current_tile():
 	GameState.ui.set_placement_info("")
 
 func destroy():
+	destroyed=true
+	square.on_tile_removed()
 	(canvas_group.material as ShaderMaterial).set_shader_parameter("color",Vector3(1.0,0.0,0.0))
 	var tween=create_tween()
 	tween.tween_property((canvas_group.material as ShaderMaterial),"shader_parameter/progress",1.0,0.4)
