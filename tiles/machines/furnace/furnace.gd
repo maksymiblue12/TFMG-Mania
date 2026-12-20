@@ -28,7 +28,7 @@ func get_direction():
 	return GameConstants.NEXT_DIRECTION[dir]
 
 func get_recipe_names()->Array:
-	var out=GameState.recipe_manager.get_recipes("furnace").map(func (a):return a["name"])
+	var out=GameState.recipe_manager.get_recipes(&"furnace").map(func (a):return a["name"])
 	out.sort()
 	return out
 #endregion
@@ -114,7 +114,6 @@ func _init() -> void:
 	set_recipe(GameState.recipe_manager.get_recipes("furnace")[0])
 
 func _process(_delta: float) -> void:
-	if (destroyed): return
 	super._process(_delta)
 	var input:MultiTileInput=special_tile_lookup["input"]
 	var fuel:MultiTileInput=special_tile_lookup["fuel"]

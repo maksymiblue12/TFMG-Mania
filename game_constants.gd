@@ -1,6 +1,7 @@
 extends Node
 
 const SQUARE_SIZE=Vector2(100,100)
+const WORLD_HALF_SIZE=Vector2(10000,10000)
 
 enum TOOL_TYPE {interact,place,destroy}
 

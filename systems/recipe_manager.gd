@@ -14,13 +14,13 @@ func load_recipe_file(text:String):
 		return {}
 	return res
 
-func load_category(path:String,category:String):
+func load_category(path:String,category:StringName):
 	recipes[category]=[]
 	for f in DirAccess.open(path).get_files():
 		var data=load_recipe_file(FileAccess.open(path.path_join(f),FileAccess.READ).get_as_text())
 		recipes[category].append(data)
 
-func get_recipes(category:String):
+func get_recipes(category:StringName):
 	return recipes[category]
 
 func format_item(item):

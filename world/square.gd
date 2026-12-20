@@ -107,7 +107,7 @@ func _on_mouse_exited() -> void:
 	stop_highlight(false)
 
 func on_mouse_click():
-	if (!has_mouse or GameState.ui.animation_running): return
+	if (!has_mouse or GameState.ui.animation_running or !grid.visible): return
 	if (!has_tile and GameState.tool==GameConstants.TOOL_TYPE.place and GameState.can_afford_tile()):
 		var t=GameState.get_placable_tile()
 		if (!t.can_place_at(self)): return

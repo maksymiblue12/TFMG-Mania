@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cssvfc7nmxyg3"]
+
+[ext_resource type="Texture2D" uid="uid://b74sja3wirems" path="res://assets/textures/background/rail.png" id="1_nhw7e"]
+[ext_resource type="Texture2D" uid="uid://bomyt6fjumfpt" path="res://assets/textures/background/locomotive.png" id="3_06yme"]
+[ext_resource type="Script" uid="uid://c01j0ovfe7gqe" path="res://world/train/train.gd" id="3_kvv6g"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qr8lk"]
+texture = ExtResource("1_nhw7e")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_hd5y3"]
+sources/0 = SubResource("TileSetAtlasSource_qr8lk")
+
+[sub_resource type="Animation" id="Animation_06yme"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Train:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_2ctjt"]
+resource_name = "train_arrive"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Train:position:x")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [-10500.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wej0r"]
+_data = {
+&"RESET": SubResource("Animation_06yme"),
+&"train_arrive": SubResource("Animation_2ctjt")
+}
+
+[node name="Train" type="Node2D" unique_id=474565139]
+script = ExtResource("3_kvv6g")
+
+[node name="Track" type="Node2D" parent="." unique_id=690130791]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Track" unique_id=1159959885]
+texture_filter = 1
+scale = Vector2(16, 16)
+tile_map_data = PackedByteArray(0, 0, 255, 255, 254, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 254, 255, 0, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_hd5y3")
+navigation_enabled = false
+
+[node name="Train" type="Node2D" parent="." unique_id=908105474]
+
+[node name="Sprite2D" type="Sprite2D" parent="Train" unique_id=690714661]
+position = Vector2(0, -416)
+scale = Vector2(32, 32)
+texture = ExtResource("3_06yme")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=499205054]
+libraries/ = SubResource("AnimationLibrary_wej0r")

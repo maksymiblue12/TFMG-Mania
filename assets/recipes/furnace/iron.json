@@ -3,5 +3,6 @@
 	"input":"raw_iron",
 	"fuel":"coal",
 	"output":"iron",
+	"power_per_second_cost":2,
 	"time":0.5
 }

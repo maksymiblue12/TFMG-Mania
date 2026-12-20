@@ -3,6 +3,10 @@ extends Node2D
 
 signal power_changed(new_power:float,new_stored_power:float)
 
+enum METRIC_TYPE {production,consumption}
+
+var building_metrics={}
+
 var producers={}
 var consumers={}
 var batteries={"base":100}
@@ -13,20 +17,37 @@ var producers_active:bool=true
 var consumers_active:bool=true
 var production_restart_threshold=0.95
 
+func start_metric(source:Building,type:METRIC_TYPE,amount:float):
+	if (source not in building_metrics):
+		building_metrics[source]={"type":type,"data":[]}
+	if (!building_metrics[source]["data"].is_empty() and !building_metrics[source]["data"][-1].has("end") and building_metrics[source]["data"][-1]["amount"]!=amount):
+		end_metric(source)
+	building_metrics[source]["data"].append({"amount":amount,"start":Time.get_ticks_msec()})
+
+func end_metric(source:Building):
+	if (source not in building_metrics): return
+	if (building_metrics[source]["data"].is_empty()): return
+	if (building_metrics[source]["data"][-1].has("end")): return
+	building_metrics[source]["data"][-1]["end"]=Time.get_ticks_msec()
+
 func start_production(source:Building,amount:float,toggle_function:Callable):
+	start_metric(source,METRIC_TYPE.production,amount)
 	producers[source]={"amount":amount,"toggle_function":toggle_function}
 	if (!producers_active):
 		toggle_function.call(true)
 
 func stop_production(source:Building):
+	end_metric(source)
 	producers.erase(source)
 
 func start_consumption(source:Building,amount:float,toggle_function:Callable):
+	start_metric(source,METRIC_TYPE.consumption,amount)
 	consumers[source]={"amount":amount,"toggle_function":toggle_function}
 	if (!consumers_active):
 		toggle_function.call(true)
 
 func stop_consumption(source:Building):
+	end_metric(source)
 	consumers.erase(source)
 
 func pause_producers():

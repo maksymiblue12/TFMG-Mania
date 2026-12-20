@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dke8bwkc61cv" path="res://systems/belt_path/belt_manager.gd" id="3_4717r"]
 [ext_resource type="Script" uid="uid://cv2i7u0x5m256" path="res://world/camera.gd" id="3_h5o24"]
 [ext_resource type="Script" uid="uid://gni7yuhhm0go" path="res://world/power_grid.gd" id="4_4papg"]
+[ext_resource type="PackedScene" uid="uid://cssvfc7nmxyg3" path="res://world/train/train.tscn" id="5_fyhu2"]
 [ext_resource type="PackedScene" uid="uid://b41vgagmo581l" path="res://systems/SFX/bg_music.tscn" id="6_fn3g3"]
 [ext_resource type="Texture2D" uid="uid://41skgk8k82g1" path="res://assets/textures/background/atlas.png" id="7_ai45w"]
 [ext_resource type="Script" uid="uid://bqxkgbrn8jl1b" path="res://world/background.gd" id="10_fyhu2"]
@@ -35,6 +36,8 @@ script = ExtResource("2_fj7yv")
 [node name="PowerGrid" type="Node2D" parent="." unique_id=671464855]
 visible = false
 script = ExtResource("4_4papg")
+
+[node name="Train" parent="." unique_id=474565139 instance=ExtResource("5_fyhu2")]
 
 [node name="BeltManager" type="Node2D" parent="." unique_id=1092892847]
 script = ExtResource("3_4717r")

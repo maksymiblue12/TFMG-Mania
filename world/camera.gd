@@ -12,6 +12,10 @@ var zoom_level:int=0
 func _init() -> void:
 	zoom=Vector2(1/pow(zoom_out_amount,staring_zoom_out_level),1/pow(zoom_out_amount,staring_zoom_out_level))
 	position=staring_position
+	limit_left=-int(GameConstants.WORLD_HALF_SIZE.x)
+	limit_right=int(GameConstants.WORLD_HALF_SIZE.x)
+	limit_top=int(-GameConstants.WORLD_HALF_SIZE.y)
+	limit_bottom=int(GameConstants.WORLD_HALF_SIZE.y)
 
 func set_active_grid(grid:Grid):
 	position=grid.grids[1]["center"]
