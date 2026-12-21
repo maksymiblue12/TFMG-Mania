@@ -12,6 +12,11 @@ static func get_tile_picker_image():
 	return preload("res://assets/textures/buildings/frog.png")
 #endregion
 
+#region ItemManagement
+func on_item_ejected():
+	controller.on_item_ejected(special_name)
+#endregion
+
 #region Actions
 func on_interact():
 	controller.on_interact()

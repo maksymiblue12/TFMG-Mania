@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cssvfc7nmxyg3"]
 
 [ext_resource type="Texture2D" uid="uid://b74sja3wirems" path="res://assets/textures/background/rail.png" id="1_nhw7e"]
-[ext_resource type="Texture2D" uid="uid://bomyt6fjumfpt" path="res://assets/textures/background/locomotive.png" id="3_06yme"]
 [ext_resource type="Script" uid="uid://c01j0ovfe7gqe" path="res://world/train/train.gd" id="3_kvv6g"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qr8lk"]
@@ -56,17 +55,11 @@ script = ExtResource("3_kvv6g")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Track" unique_id=1159959885]
 texture_filter = 1
-scale = Vector2(2, 2)
-tile_map_data = PackedByteArray(0, 0, 255, 255, 254, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 254, 255, 0, 0, 0, 0, 0, 0, 0, 0)
+scale = Vector2(1.5, 1.5)
 tile_set = SubResource("TileSet_hd5y3")
 navigation_enabled = false
 
 [node name="Train" type="Node2D" parent="." unique_id=908105474]
-
-[node name="Sprite2D" type="Sprite2D" parent="Train" unique_id=690714661]
-position = Vector2(0, -416)
-scale = Vector2(32, 32)
-texture = ExtResource("3_06yme")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=499205054]
 libraries/ = SubResource("AnimationLibrary_wej0r")

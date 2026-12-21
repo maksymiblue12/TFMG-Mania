@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://luy056nacm2p"]
+
+[ext_resource type="Script" uid="uid://dplkt8hjmcndw" path="res://tiles/train_output_container/train_output.gd" id="1_dm1k1"]
+[ext_resource type="Material" uid="uid://b26ij6hxmgiyj" path="res://assets/shaders/dissolve.tres" id="2_4gj62"]
+[ext_resource type="Shader" uid="uid://dutsws3o7jdvl" path="res://assets/shaders/color_shift.gdshader" id="3_prit2"]
+[ext_resource type="Texture2D" uid="uid://chnwlyc8xk31m" path="res://assets/textures/items/coal.png" id="4_4gj62"]
+[ext_resource type="Texture2D" uid="uid://cu7ioy5eunu0c" path="res://assets/textures/buildings/train_output.png" id="4_k0dpw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4gj62"]
+shader = ExtResource("3_prit2")
+shader_parameter/hue = 331.0
+shader_parameter/brightness_modifier = 1.0
+
+[node name="TrainOutput" type="Node2D" unique_id=1902631539]
+script = ExtResource("1_dm1k1")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=687830414]
+material = ExtResource("2_4gj62")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1785874889]
+material = SubResource("ShaderMaterial_4gj62")
+texture = ExtResource("4_k0dpw")
+
+[node name="ItemPreview" type="Sprite2D" parent="CanvasGroup/Sprite2D" unique_id=447494559]
+position = Vector2(0, 1)
+scale = Vector2(3, 3)
+texture = ExtResource("4_4gj62")
+offset = Vector2(0, -12)
+
+[node name="Label" type="Label" parent="CanvasGroup/Sprite2D" unique_id=1528994002]
+offset_right = 39.0
+offset_bottom = 23.0
+size_flags_horizontal = 19
+size_flags_vertical = 22
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 20
+text = "10"
+horizontal_alignment = 1

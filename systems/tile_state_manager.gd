@@ -29,7 +29,7 @@ func register_tiles():
 
 	# Buildings
 	register_tile(&"item_black_hole",ItemBlackHole,10)
-	register_tile(&"item_creator",ItemCreator,10)
+	register_tile(&"item_creator",ItemCreator,0)
 	register_tile(&"sewage_port",SewagePort,10)
 
 	# Machines
@@ -38,10 +38,13 @@ func register_tiles():
 	# Generators
 	register_tile(&"coal_generator",CoalGenerator,10)
 
+	# Internal
+	register_tile(&"train_output",TrainOutput,0)
+
 func register_tile_groups():
 	var belts:Array[StringName]=[&"belt",&"belt_corner",&"belt_corner_left",&"belt_merger",&"belt_splitter",&"belt_launcher"]
 	register_group(&"Main",&"Belts",belts)
-	register_group(&"Main",&"Buildings",[&"item_black_hole",&"item_creator",&"sewage_port"])
+	register_group(&"Main",&"Buildings",[&"item_black_hole",&"item_creator",&"sewage_port",&"train_output"])
 	register_group(&"Main",&"Machines",[&"furnace"])
 
 	register_group(&"Power",&"Belts",belts)

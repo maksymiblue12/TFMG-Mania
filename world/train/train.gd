@@ -17,7 +17,7 @@ func _ready() -> void:
 func setup_track():
 	var s=GameConstants.WORLD_HALF_SIZE.x/(16*16)+2
 	for i in range(-s,s):
-		$Track/TileMapLayer.set_cell(Vector2i(i,-2),0,Vector2i(0,0))
+		$Track/TileMapLayer.set_cell(Vector2i(i,-1),0,Vector2i(0,0))
 
 func clear_train():
 	for c in train_node.get_children():
@@ -26,9 +26,9 @@ func clear_train():
 func add_train_part(idx:int,wagon:bool):
 	var s=Sprite2D.new()
 	s.texture=(WAGON if wagon else LOCOMOTIVE)
-	s.scale=Vector2(32,32)
+	s.scale=Vector2(20,20)
 	train_node.add_child(s)
-	s.position=Vector2(-idx*16*18,-355)
+	s.position=Vector2(-idx*10*18,-100)
 	return s
 
 func add_wagon(idx:int,item_type:GameConstants.ITEM_TYPE):
@@ -39,10 +39,10 @@ func add_wagon(idx:int,item_type:GameConstants.ITEM_TYPE):
 	s.add_child(s2)
 
 func get_stop_position():
-	return 128+(train_size-1)*16*18.0
+	return 100+(train_size-1)*10*18.0
 
 func get_outside_position():
-	return GameConstants.WORLD_HALF_SIZE.x+500+train_size*16*18.0
+	return GameConstants.WORLD_HALF_SIZE.x+500+train_size*10*18.0
 
 func setup_train(items:Array,at_station:bool=false):
 	clear_train()

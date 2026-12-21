@@ -28,6 +28,9 @@ func can_place_at(sq:Square):
 #region ItemManagement
 func can_accept_item(_tile_name:String,_item_type:GameConstants.ITEM_TYPE,_from_dir:GameConstants.DIRECTION):
 	return true
+
+func on_item_ejected(_tile_name:String):
+	pass
 #endregion
 
 #region Highlighting

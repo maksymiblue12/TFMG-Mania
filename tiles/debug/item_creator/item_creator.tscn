@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c3x4x3ov5vcpk"]
 
-[ext_resource type="Texture2D" uid="uid://du0qb2t2j7mey" path="res://assets/textures/buildings/item_creator.png" id="1_enb3j"]
 [ext_resource type="Script" uid="uid://dthn1ctd33m02" path="res://tiles/debug/item_creator/item_creator.gd" id="1_hphn8"]
 [ext_resource type="Material" uid="uid://b26ij6hxmgiyj" path="res://assets/shaders/dissolve.tres" id="2_7b8f2"]
+[ext_resource type="Texture2D" uid="uid://6vlonf66whb5" path="res://assets/textures/items/item_creator.png" id="3_7b8f2"]
 
 [node name="ItemCreator" type="Node2D" unique_id=382922023]
 script = ExtResource("1_hphn8")
@@ -11,7 +11,7 @@ script = ExtResource("1_hphn8")
 material = ExtResource("2_7b8f2")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=852147232]
-texture = ExtResource("1_enb3j")
+texture = ExtResource("3_7b8f2")
 
 [node name="Timer" type="Timer" parent="." unique_id=1444450314]
 autostart = true
