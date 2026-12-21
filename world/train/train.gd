@@ -28,7 +28,7 @@ func add_train_part(idx:int,wagon:bool):
 	s.texture=(WAGON if wagon else LOCOMOTIVE)
 	s.scale=Vector2(32,32)
 	train_node.add_child(s)
-	s.position=Vector2(-idx*16*18,-416)
+	s.position=Vector2(-idx*16*18,-355)
 	return s
 
 func add_wagon(idx:int,item_type:GameConstants.ITEM_TYPE):
