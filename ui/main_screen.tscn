@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ceavfm1iofkwr"]
+
+[ext_resource type="Script" uid="uid://ce1xjd6al4hjm" path="res://ui/main_screen.gd" id="1_08ejt"]
+
+[node name="MainScreen" type="Control" unique_id=1356358561]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_08ejt")
+
+[node name="Control" type="Control" parent="." unique_id=1246385908]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=933714128]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -225.0
+offset_right = 225.0
+offset_bottom = 103.00001
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 75
+text = "TFMG Mania"
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=170234291]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=1904351479]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=109290818]
+layout_mode = 2
+text = "continue"
+
+[node name="Button2" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=340659585]
+layout_mode = 2
+text = "new game"
+
+[node name="Button3" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=113618982]
+layout_mode = 2
+text = "settings"
+
+[node name="Button4" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=922437207]
+layout_mode = 2
+text = "quit"
+
+[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/Button" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/Button2" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/Button3" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/Button4" to="." method="_on_quit_pressed"]

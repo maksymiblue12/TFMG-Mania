@@ -2,6 +2,10 @@ extends Node
 
 #region Variables
 
+const SETTINGS=preload("res://ui/settings/settings.tscn")
+
+var in_world:bool=false
+
 # signals
 signal rotated_tile_to_place
 signal money_changed(new_value:int)
@@ -64,12 +68,33 @@ func set_tool(tool_type:GameConstants.TOOL_TYPE):
 	tool=tool_type
 #endregion
 
+#region SaveManagement
+func has_save():
+	return false
+
+func load_save():
+	return false
+
+func load_new_game():
+	get_tree().change_scene_to_packed(preload("res://world/world.tscn"))
+#endregion
+
+#region Settings
+func open_settings(on_open:Callable,on_close:Callable):
+	var s:Control=SETTINGS.instantiate()
+	s.load_data(on_close)
+	get_tree().root.get_children()[0].add_child(s)
+	on_open.call()
+	return s
+#endregion
+
 #region Lifecycle
 func init_state() -> void:
 	set_placable_tile(&"belt")
 	set_tool(GameConstants.TOOL_TYPE.place)
 
 func _input(event: InputEvent) -> void:
+	if (!in_world): return
 	if (showing_screen): return
 	if (event.is_action_pressed("rotate_building")):
 		tile_to_place.rotate_tile()
@@ -79,5 +104,6 @@ func _input(event: InputEvent) -> void:
 	tile_to_place.preview_input(event)
 
 func _process(delta: float) -> void:
+	if (!in_world): return
 	power_manager._process(delta)
 #endregion
